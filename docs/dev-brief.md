@@ -6,9 +6,9 @@ This file is the handoff from the Codex App owner lane to the Codex CLI dev lane
 
 Sprint 4 (AdSense `Low value content` remediation: responsive `<SiteHeader />`, `/contact`, expanded `/despre`, SSR prose enrichment across thin pages, 21 static numerology reference pages, deepened 7 guides, and 45-URL sitemap) is **COMPLETE** (`2026-12-07`). Production `https://www.spirithub.ro` runs on Google Cloud Run (`europe-west1`) behind Cloudflare Free CDN (`proxied: true`, `strict` SSL, Cloudflare Web Analytics active at `$0`). Next milestones:
 
-1. Enable free Cloudflare Email Routing (`$0`) on `spirithub.ro` so `contact@spirithub.ro` forwards to `cfmarinescu@gmail.com` instead of bouncing (currently zero MX records).
+1. Free Cloudflare Email Routing (`$0`) is now **ACTIVE** (`2026-12-07`): `contact@spirithub.ro` forwards to verified `cfmarinescu@gmail.com` with Cloudflare MX (`route1`/`route2`/`route3.mx.cloudflare.net`), DKIM, and SPF records live. Cloudflare Bot Fight Mode is `Off` and Security Events confirmed zero Google / AdSense crawler blocks.
 2. Submit updated `sitemap.xml` / let Google crawl the 45 routes (including `/contact`, all 12 `/numerologie/calea-vietii/[numar]`, and all 9 `/numerologie/an-personal/[numar]`) and monitor Search Console indexing + Cloudflare Web Analytics traffic over the next 2 to 4 weeks.
-3. Around `2026-12-28` to `2027-01-05`, once the new reference pages and deepened guides are indexed and traffic climbs, re-check Cloudflare Security Events (confirm Google crawlers are not challenged) and click `Request review` in AdSense (`pub-8681888147711861`). Keep `Auto ads: Off`; activate `spirithub-result-inline` and `spirithub-content-footer` only after `Ready`.
+3. Around `2026-12-28` to `2027-01-05`, once the new reference pages and deepened guides are indexed and traffic climbs, click `Request review` in AdSense (`pub-8681888147711861`). Keep `Auto ads: Off`; activate `spirithub-result-inline` and `spirithub-content-footer` only after `Ready`.
 
 ## Latest Handoff - 2026-12-07 (Sprint 4 COMPLETE: AdSense Content Depth, Navigation, Trust Pages & Reference Library)
 
