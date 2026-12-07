@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { guides } from '@/data/guides'
+import { LIFE_PATH_NUMBERS, PERSONAL_YEAR_NUMBERS } from '@/data/numerology-reference'
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const baseUrl = 'https://www.spirithub.ro'
@@ -19,16 +20,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
         {
             url: `${baseUrl}/numerologie/calea-vietii`,
-            lastModified: new Date('2026-11-19'),
+            lastModified: new Date('2026-12-07'),
             changeFrequency: 'monthly',
             priority: 0.8,
         },
+        ...LIFE_PATH_NUMBERS.map((num) => ({
+            url: `${baseUrl}/numerologie/calea-vietii/${num}`,
+            lastModified: new Date('2026-12-07'),
+            changeFrequency: 'monthly' as const,
+            priority: 0.7,
+        })),
         {
             url: `${baseUrl}/numerologie/an-personal`,
-            lastModified: new Date('2026-11-19'),
+            lastModified: new Date('2026-12-07'),
             changeFrequency: 'monthly',
             priority: 0.85,
         },
+        ...PERSONAL_YEAR_NUMBERS.map((num) => ({
+            url: `${baseUrl}/numerologie/an-personal/${num}`,
+            lastModified: new Date('2026-12-07'),
+            changeFrequency: 'monthly' as const,
+            priority: 0.7,
+        })),
         {
             url: `${baseUrl}/numerologie/numar-zilnic`,
             lastModified: new Date(),
@@ -79,7 +92,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
         {
             url: `${baseUrl}/ghiduri`,
-            lastModified: new Date('2026-11-19'),
+            lastModified: new Date('2026-12-07'),
             changeFrequency: 'weekly',
             priority: 0.7,
         },
@@ -91,9 +104,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
         })),
         {
             url: `${baseUrl}/despre`,
-            lastModified: new Date('2026-11-19'),
+            lastModified: new Date('2026-12-07'),
             changeFrequency: 'monthly',
             priority: 0.5,
+        },
+        {
+            url: `${baseUrl}/contact`,
+            lastModified: new Date('2026-12-07'),
+            changeFrequency: 'yearly',
+            priority: 0.4,
         },
         {
             url: `${baseUrl}/confidentialitate`,

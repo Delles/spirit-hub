@@ -4,13 +4,24 @@ This file is the handoff from the Codex App owner lane to the Codex CLI dev lane
 
 ## Active Dev Task
 
-Sprint 3 (`/numerologie/an-personal`, companion guide, AdSense privacy/slot readiness, and Cloud Run revision `spirithub-web-00002-p5p`) is **COMPLETE** (`2026-11-19`). Production `https://www.spirithub.ro` runs on Google Cloud Run (`europe-west1`) behind Cloudflare Free CDN (`proxied: true`, `strict` SSL, Cloudflare Web Analytics active at `$0`). Next milestones:
+Sprint 4 (AdSense `Low value content` remediation: responsive `<SiteHeader />`, `/contact`, expanded `/despre`, SSR prose enrichment across thin pages, 21 static numerology reference pages, deepened 7 guides, and 45-URL sitemap) is **COMPLETE** (`2026-12-07`). Production `https://www.spirithub.ro` runs on Google Cloud Run (`europe-west1`) behind Cloudflare Free CDN (`proxied: true`, `strict` SSL, Cloudflare Web Analytics active at `$0`). Next milestones:
 
-1. Around `2026-11-26`, re-check Search Console indexing for all 6 manually requested URLs (`/bioritm/compatibilitate`, `ce-este-bioritmul`, `zile-critice-in-bioritm`, `energia-zilei-cum-sa-o-folosesti`, `/numerologie/an-personal`, and `/ghiduri/ce-este-anul-personal-in-numerologie`) plus Cloudflare Web Analytics traffic trends.
-2. Check Gmail / AdSense `Sites` (`spirithub.ro`) for `Getting ready -> Ready`; keep `Auto ads: Off`. Once `Ready`, create `spirithub-result-inline` and `spirithub-content-footer` Responsive Display units, pass `NEXT_PUBLIC_ADSENSE_SLOT_RESULT_INLINE` and `NEXT_PUBLIC_ADSENSE_SLOT_CONTENT_FOOTER` into Cloud Run build args, and redeploy `spirithub-web`.
-3. Around `2026-11-27`, confirm the November `$10` Google Developer Program credit attaches to `01637F-04BA52-076921`; after a full clean sprint on Cloud Run, disable automatic Vercel Git builds on `prj_uU5Tf74okiaOW8UYIpwDsfKvr5Wn`. (2Performant affiliate work postponed per human decision.)
+1. Enable free Cloudflare Email Routing (`$0`) on `spirithub.ro` so `contact@spirithub.ro` forwards to `cfmarinescu@gmail.com` instead of bouncing (currently zero MX records).
+2. Submit updated `sitemap.xml` / let Google crawl the 45 routes (including `/contact`, all 12 `/numerologie/calea-vietii/[numar]`, and all 9 `/numerologie/an-personal/[numar]`) and monitor Search Console indexing + Cloudflare Web Analytics traffic over the next 2 to 4 weeks.
+3. Around `2026-12-28` to `2027-01-05`, once the new reference pages and deepened guides are indexed and traffic climbs, re-check Cloudflare Security Events (confirm Google crawlers are not challenged) and click `Request review` in AdSense (`pub-8681888147711861`). Keep `Auto ads: Off`; activate `spirithub-result-inline` and `spirithub-content-footer` only after `Ready`.
 
-## Latest Handoff - 2026-11-19 (Sprint 3 COMPLETE: /numerologie/an-personal, Guide, Privacy & Slot Readiness)
+## Latest Handoff - 2026-12-07 (Sprint 4 COMPLETE: AdSense Content Depth, Navigation, Trust Pages & Reference Library)
+
+- Root cause audit of `2026-11-28` AdSense rejection (`Needs attention` / `Low value content`, `Policy center: No current issues`) identified client-only SSR skeletons (66 words on `/`, 62 on `/bioritm/energia-zilei`, 80 on `/mesaj-zilnic`), small site footprint (23 URLs, 7 short 413 to 646 word guides), missing global header navigation, and 404 `/contact` with zero MX records on `contact@spirithub.ro`. Also caught and confirmed resolved the `2026-11-26` GCP billing card alert.
+- Implemented:
+  - Responsive sticky `<SiteHeader />` (`components/layout/site-header.tsx` + `app/globals.css`) following `modern-web-guidance` `navbar` (single `<nav>` landmark, native `popover="auto"` + `ResizeObserver` `is-wide` fit check, `aria-current="page"` non-color indicator, `forced-colors` support, guarded fallback) mounted in `app/layout.tsx`, plus expanded `components/layout/legal-footer.tsx`.
+  - New static `/contact` (`app/contact/page.tsx`) and expanded `/despre` (`app/despre/page.tsx`, 445 SSR words).
+  - Server-rendered prose enrichment across `/`, `/bioritm/energia-zilei`, `/bioritm/critice`, `/mesaj-zilnic`, `/numerologie/numar-zilnic`, `/numerologie/nume-destin`, and `/numerologie/compatibilitate` (preserving proven `/` and `/bioritm` metadata and H1 ownership).
+  - Typed numerology reference registry `data/numerology-reference.ts` and 21 new static reference pages: `/numerologie/calea-vietii/[numar]` (12 pages, 674 to 797 SSR words) and `/numerologie/an-personal/[numar]` (9 pages, 720 to 840 SSR words), cross-linked from both calculators with mathematically verified worked examples.
+  - Deepened all 7 guides in `data/guides.ts` to 936 to 1,019 SSR words each (`updatedAt: "2026-12-07"`), expanded `app/sitemap.ts` to 45 URLs, and added `tests/adsense-readiness.test.ts` (`50 pass, 0 fail`).
+- Verification: `bun test` (`50 pass`), `bun run typecheck`, `bun run lint`, `bun run build`, `CLOUD_RUN_BUILD=true bun run build` (`52` routes), 45-URL local SSR audit (0 failures), and desktop (`1280x800`) + mobile (`390x844`) browser QA all passed.
+
+## Previous Handoff - 2026-11-19 (Sprint 3 COMPLETE: /numerologie/an-personal, Guide, Privacy & Slot Readiness)
 
 - Shipped commit `d37a0f3`:
   - Domain & content: `lib/personal-year.ts`, `data/interpretations/personal-year.json` (`1..9` grounded Romanian interpretations), and `'personal-year'` wiring in `lib/interpretations.ts`.

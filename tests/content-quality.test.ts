@@ -28,6 +28,15 @@ const CLEANED_UI_FILES = [
   "components/numerologie/destiny-card.tsx",
   "components/numerologie/life-path-card.tsx",
   "app/despre/page.tsx",
+  "app/numerologie/calea-vietii/[numar]/page.tsx",
+  "app/numerologie/an-personal/[numar]/page.tsx",
+] as const;
+
+const EDITORIAL_SOURCE_FILES = [
+  "data/guides.ts",
+  "data/numerology-reference.ts",
+  "app/numerologie/calea-vietii/[numar]/page.tsx",
+  "app/numerologie/an-personal/[numar]/page.tsx",
 ] as const;
 
 const BANNED_JSON_STRINGS = [
@@ -118,12 +127,26 @@ describe("interpretation datasets quality", () => {
 });
 
 describe("UI copy emoji cleanup", () => {
-  test("none of the 11 cleaned TSX UI files contain decorative sparkle or galaxy emojis", () => {
+  test("none of the cleaned TSX UI files contain decorative sparkle or galaxy emojis", () => {
     for (const file of CLEANED_UI_FILES) {
       const raw = readRepoFile(file);
 
       expect(raw, `${file} should not contain ✨`).not.toContain("✨");
       expect(raw, `${file} should not contain 🌌`).not.toContain("🌌");
+    }
+  });
+
+  test("editorial guides and numerology reference files contain zero banned dashes, emojis, or slop", () => {
+    for (const file of EDITORIAL_SOURCE_FILES) {
+      const raw = readRepoFile(file);
+
+      expect(raw, `${file} should not contain ✨`).not.toContain("✨");
+      expect(raw, `${file} should not contain 🌌`).not.toContain("🌌");
+      expect(raw, `${file} should not contain Cifra Destinului`).not.toContain("Cifra Destinului");
+
+      for (const banned of BANNED_JSON_STRINGS) {
+        expect(raw, `${file} contains banned string ${banned}`).not.toContain(banned);
+      }
     }
   });
 });

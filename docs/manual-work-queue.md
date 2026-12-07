@@ -60,10 +60,12 @@ Update this file whenever a task is completed or a new blocker appears.
 
 ### Site approval and ads.txt recognition
 
-- Status: `Getting ready` (site ownership verified, `Ads.txt: Authorized`, Review requested since `Jun 22, 2026 11:58 EEST`; confirmed via AdSense detail screenshot on `2026-11-19` after completing Individual payments profile; owner confirmed Google Pay / Google Wallet status is clear; live `https://www.spirithub.ro/ads.txt` returns `200` and `Mediapartners-Google` receives `200 OK`).
+- Status: `Needs attention` (`Low value content`, updated `Nov 28, 2026 9:05 PM EET`; site ownership verified, `Policy center: No current issues`, `Payments: Your profile is complete`, `Request review` available and intentionally held until Sprint 4 indexes).
+- `Ads.txt` portal note (`2026-12-07`): portal currently displays `Not found`, while live checks verified HTTP `200` on `https://www.spirithub.ro/ads.txt` (`google.com, pub-8681888147711861, DIRECT, f08c47fec0942fa0`) and single-hop `301` from `http://spirithub.ro/ads.txt` and `https://spirithub.ro/ads.txt` for both `Mediapartners-Google` and `Google-adstxt/1.0`. Verify Cloudflare Security Events / Bot Fight Mode is not challenging Google crawlers before re-submitting.
 - Publisher ID: `ca-pub-8681888147711861`.
-- Code readiness (`2026-11-19`): `/confidentialitate` updated for Google Cloud Run + Cloudflare Web Analytics + AdSense GDPR consent, `<AdSlot slotId={adSlots.contentFooter} />` wired on `/ghiduri/[slug]`, and `Dockerfile` updated to accept `NEXT_PUBLIC_ADSENSE_SLOT_*` build args.
-- Optional setup while waiting: publish Google's built-in `European regulations` GDPR consent message in AdSense `Privacy & messaging` pointing to `https://www.spirithub.ro/confidentialitate`.
+- Code readiness (`2026-12-07`): Sprint 4 shipped persistent `<SiteHeader />`, `/contact`, expanded `/despre`, SSR prose enrichment across all thin pages, 21 static numerology reference pages, deepened 7 guides (936 to 1,019 SSR words each), and 45-URL sitemap.
+- Next human external action (`$0`, recommended before re-review): enable **Cloudflare Email Routing** on `spirithub.ro` so `contact@spirithub.ro` forwards to `cfmarinescu@gmail.com` (DNS currently has zero MX records).
+- Re-review timing: wait 2 to 4 weeks (around `2026-12-28` to `2027-01-05`) for Google to index the 45 routes and register sustained organic visits before clicking `Request review` in AdSense. Keep `Auto ads: Off`.
 - Note (`2026-11-19`): 2Performant affiliate integration is postponed per owner preference; focus monetization on AdSense manual slots once `spirithub.ro` flips to `Ready`.
 
 ### Ad unit policy & hosting migration dependency

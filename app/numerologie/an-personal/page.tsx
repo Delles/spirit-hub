@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Activity, ArrowLeft, BookOpen, Calculator } from "lucide-react";
+import { Activity, ArrowLeft, ArrowRight, BookOpen, Calculator } from "lucide-react";
 import PersonalYearClient from "./client";
 import { BreadcrumbSchema } from "@/components/shared/breadcrumb-schema";
 import { FAQSection } from "@/components/shared/faq-section";
 import { JsonLd } from "@/components/shared/json-ld";
 import { LoadingSpinner } from "@/components/shared/loading-spinner";
 import { Card } from "@/components/ui/card";
+import {
+  getPersonalYearReference,
+  PERSONAL_YEAR_NUMBERS,
+} from "@/data/numerology-reference";
 import { generateFAQJsonLd, type FAQItem } from "@/lib/faq-schema";
 
 export const dynamic = "force-static";
@@ -137,6 +141,49 @@ export default function PersonalYearPage() {
                 este o metodă științifică și nu înlocuiește deciziile profesionale, financiare sau
                 medicale.
               </p>
+            </div>
+          </Card>
+
+          <Card className="space-y-4 p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-xl font-semibold text-white">
+                Explorează toate etapele ciclului de 9 ani
+              </h2>
+              <Link
+                href="/ghiduri/ce-este-anul-personal-in-numerologie"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A5B4FC] hover:text-white"
+              >
+                <BookOpen className="h-4 w-4" aria-hidden="true" />
+                Ghidul complet
+              </Link>
+            </div>
+            <p className="text-sm leading-relaxed text-[#E0E0E0]/85">
+              Fiecare an calendaristic aduce o etapă distinctă de la 1 la 9. Deschide pagina
+              dedicată cifrei tale pentru calcul verificat în 2027, priorități pe trimestre,
+              capcane frecvente și pregătirea anului următor.
+            </p>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {PERSONAL_YEAR_NUMBERS.map((num) => {
+                const ref = getPersonalYearReference(num);
+                return (
+                  <Link
+                    key={num}
+                    href={`/numerologie/an-personal/${num}`}
+                    className="group rounded-xl border border-white/10 bg-black/20 p-3.5 transition-colors hover:border-[#9F2BFF]/50 hover:bg-[#9F2BFF]/10"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-bold text-white">Anul Personal {num}</span>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 text-[#A5B4FC] transition-transform group-hover:translate-x-0.5 group-hover:text-white"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <p className="mt-1 text-xs text-[#A5B4FC] group-hover:text-white">
+                      {ref.interpretation.hero.title}
+                    </p>
+                  </Link>
+                );
+              })}
             </div>
           </Card>
 

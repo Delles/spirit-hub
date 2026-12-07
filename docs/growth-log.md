@@ -231,3 +231,22 @@ Use this file for dated decisions that affect traffic, SEO, retention, or revenu
 - Expected result: Capture seasonal Romanian `an personal 2027` organic search traffic, raise session depth between calculators, keep privacy disclosures accurate for AdSense review, and enable zero-friction slot activation once approved.
 - Review date: 2026-12-03 (alongside ~`2026-11-26` Search Console indexing check and AdSense site status recheck).
 - Outcome: Commit `d37a0f3` passed `bun test` (`42 pass, 0 fail`), `bun run typecheck`, `bun run lint`, `bun run build` (`30` static routes), and `CLOUD_RUN_BUILD=true bun run build`. Deployed Cloud Run revision `spirithub-web-00002-p5p` (`europe-west1`) serving 100% traffic; verified live HTTP `200` (`server: cloudflare`) across `/`, `/numerologie/an-personal`, `/numerologie/an-personal?date=1990-07-14&year=2027`, `/ghiduri/ce-este-anul-personal-in-numerologie`, `/confidentialitate`, `/numerologie`, `/sitemap.xml`, `/api/health`, and `/ads.txt`, plus live Cloudflare Web Analytics beacon injection on browser HTML responses.
+
+## 2026-12-07 - Remediate AdSense Low value content rejection (Sprint 4)
+
+- Evidence:
+  - On `2026-11-28`, Google AdSense marked `spirithub.ro` as `Needs attention` with one issue: `Low value content` (`Policy center: No current issues`, ownership verified, payments profile complete).
+  - Live SSR audit of all 23 sitemap URLs on `2026-12-07` measured thin initial HTML caused by client-only skeletons and short pages: `/` (`66` words), `/bioritm/energia-zilei` (`62` words), `/mesaj-zilnic` (`80` words), `/numerologie/numar-zilnic` (`124` words), `/bioritm/critice` (`128` words), `/numerologie/nume-destin` (`144` words), `/despre` (`146` words), `/numerologie/calea-vietii` (`150` words), `/numerologie/compatibilitate` (`175` words), and only 7 guides averaging `542` words (`413` to `646`).
+  - Site had no persistent global header navigation, `GET /contact` returned `404`, and `spirithub.ro` had zero DNS MX records for `contact@spirithub.ro`.
+- Decision:
+  - Do not click `Request review` immediately. Fix every measured structural and content gap first, publish crawlable Romanian reference pages targeting high-intent long-tail queries (`calea vietii 1..33`, `an personal 1..9`), deploy to Cloud Run, and wait 2 to 4 weeks for indexing and traffic growth before requesting re-review.
+  - Preserve proven metadata and H1 ownership on `/`, `/bioritm`, and `/numerologie/compatibilitate`.
+- Change made:
+  - Added responsive sticky `<SiteHeader />` (`components/layout/site-header.tsx`, `app/globals.css`, `app/layout.tsx`) using native Popover API + `ResizeObserver` fit detection (`modern-web-guidance` `navbar`) and expanded `components/layout/legal-footer.tsx`.
+  - Created static `/contact` (`app/contact/page.tsx`, `296` SSR words) and expanded `/despre` (`445` SSR words).
+  - Added server-rendered Romanian explanatory sections to `/`, `/bioritm/energia-zilei`, `/bioritm/critice`, `/mesaj-zilnic`, `/numerologie/numar-zilnic`, `/numerologie/nume-destin`, and `/numerologie/compatibilitate` (raising `/` to `383` SSR words and every daily/calculator route to `244` to `536` SSR words).
+  - Created typed reference library `data/numerology-reference.ts` and 21 static reference routes (`/numerologie/calea-vietii/[numar]` for `1..9, 11, 22, 33` and `/numerologie/an-personal/[numar]` for `1..9`, measuring `674` to `840` SSR words each) with mathematically verified worked examples, JSON-LD (`Article`, `FAQPage`, `BreadcrumbSchema`), `<AdSlot slotId={adSlots.contentFooter} />`, and directory cross-links from both calculators.
+  - Expanded all 7 methodology guides in `data/guides.ts` to `936` to `1,019` SSR words each (`updatedAt: "2026-12-07"`), expanded `app/sitemap.ts` to `45` URLs, and added `tests/adsense-readiness.test.ts` (`50 pass, 0 fail`).
+- Expected result: Eliminate thin-page and navigation signals for AdSense review while capturing long-tail Romanian search demand across 21 new static numerology pages and deeper guides.
+- Review date: 2026-12-28 to 2027-01-05 (check Search Console indexing across all 45 URLs and Cloudflare Web Analytics trend, verify Cloudflare Email Routing for `contact@spirithub.ro`, then request AdSense review).
+- Outcome: Verified locally (`bun test` 50 pass, `typecheck`, `lint`, `build`, `CLOUD_RUN_BUILD=true`, 45-URL SSR audit, desktop and mobile browser QA) and deployed to Cloud Run on `2026-12-07`.

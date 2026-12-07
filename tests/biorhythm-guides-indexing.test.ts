@@ -14,7 +14,7 @@ function collectGuideText(slug: string): string {
 }
 
 describe("biorhythm guides authority and indexing", () => {
-  test("all three biorhythm-related guides exist with updatedAt 2026-11-19", () => {
+  test("all three biorhythm-related guides exist with updatedAt 2026-12-07", () => {
     const slugs = [
       "ce-este-bioritmul",
       "zile-critice-in-bioritm",
@@ -24,7 +24,7 @@ describe("biorhythm guides authority and indexing", () => {
     for (const slug of slugs) {
       const guide = getGuideBySlug(slug);
       expect(guide).toBeDefined();
-      expect(guide!.updatedAt).toBe("2026-11-19");
+      expect(guide!.updatedAt).toBe("2026-12-07");
     }
   });
 

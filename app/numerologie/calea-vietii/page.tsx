@@ -1,11 +1,15 @@
 import { Metadata } from "next";
-import CaleaVietiiClient from "./client";
+import Link from "next/link";
 import { Suspense } from "react";
+import { ArrowRight, BookOpen } from "lucide-react";
+import CaleaVietiiClient from "./client";
 import { LoadingSpinner } from "@/components/shared/loading-spinner";
 import { JsonLd } from "@/components/shared/json-ld";
 import { FAQSection } from "@/components/shared/faq-section";
 import { generateFAQJsonLd } from "@/lib/faq-schema";
 import { BreadcrumbSchema } from "@/components/shared/breadcrumb-schema";
+import { Card } from "@/components/ui/card";
+import { getLifePathReference, LIFE_PATH_NUMBERS } from "@/data/numerology-reference";
 
 import { redirect } from "next/navigation";
 import { parseISO, isValid } from "date-fns";
@@ -92,12 +96,61 @@ export default async function CaleaVietiiPage({ searchParams }: PageProps) {
           <CaleaVietiiClient />
         </Suspense>
 
-        {/* FAQ Section */}
-        <div className="container mx-auto px-4 pb-12">
-          <div className="max-w-4xl mx-auto">
+        <section
+          className="container mx-auto px-4 pb-12"
+          aria-labelledby="life-path-reference-directory"
+        >
+          <div className="mx-auto max-w-4xl space-y-8">
+            <Card className="space-y-4 p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2
+                  id="life-path-reference-directory"
+                  className="text-xl font-semibold text-white"
+                >
+                  Ghid complet pentru fiecare Calea Vieții (1-9, 11, 22, 33)
+                </h2>
+                <Link
+                  href="/ghiduri/ce-este-calea-vietii-in-numerologie"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A5B4FC] hover:text-white"
+                >
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
+                  Cum se calculează
+                </Link>
+              </div>
+              <p className="text-sm leading-relaxed text-[#E0E0E0]/85">
+                Calea Vieții se obține reducând separat ziua, luna și anul nașterii (cu păstrarea
+                numerelor maestre 11, 22 și 33) și adunând cele trei componente. Alege numărul tău
+                pentru un ghid practic cu exemplu verificat de calcul, dinamică profesională,
+                relații și limite simbolice de interpretare.
+              </p>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+                {LIFE_PATH_NUMBERS.map((num) => {
+                  const ref = getLifePathReference(num);
+                  return (
+                    <Link
+                      key={num}
+                      href={`/numerologie/calea-vietii/${num}`}
+                      className="group rounded-xl border border-white/10 bg-black/20 p-3.5 transition-colors hover:border-[#9F2BFF]/50 hover:bg-[#9F2BFF]/10"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-lg font-bold text-white">{num}</span>
+                        <ArrowRight
+                          className="h-3.5 w-3.5 text-[#A5B4FC] transition-transform group-hover:translate-x-0.5 group-hover:text-white"
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <p className="mt-1 text-xs font-medium text-[#A5B4FC] group-hover:text-white">
+                        {ref.interpretation.hero.title}
+                      </p>
+                    </Link>
+                  );
+                })}
+              </div>
+            </Card>
+
             <FAQSection faqs={faqs} />
           </div>
-        </div>
+        </section>
       </div>
     </>
   );
