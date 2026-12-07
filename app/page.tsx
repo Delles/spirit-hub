@@ -6,11 +6,45 @@ import { DailyWidgetsClient } from "@/components/landing/daily-widgets-client";
 import { MoonPhaseHeader } from "@/components/landing/moon-phase-header";
 import { DateHeader } from "@/components/landing/date-header";
 import { JsonLd, SPIRITHUB_ORGANIZATION } from "@/components/shared/json-ld";
+import { Card } from "@/components/ui/card";
 import { guides } from "@/data/guides";
 
-// Make homepage fully static - no ISR revalidation needed
-// Daily content is computed client-side (always fresh)
 export const dynamic = "force-static";
+
+const FEATURED_TOOLS = [
+  {
+    href: "/numerologie/calea-vietii",
+    category: "Numerologie din data nașterii",
+    title: "Calea Vieții",
+    description:
+      "Calculează cifra de bază pornind de la ziua, luna și anul nașterii, cu păstrarea numerelor maestre 11, 22 și 33 și interpretare detaliată în limba română.",
+    cta: "Calculează Calea Vieții",
+  },
+  {
+    href: "/numerologie/an-personal",
+    category: "Ciclu anual de 9 etape",
+    title: "An Personal",
+    description:
+      "Află tema simbolică a anului calendaristic curent combinând ziua și luna nașterii cu anul ales, redus la o singură cifră de la 1 la 9.",
+    cta: "Află Anul Personal",
+  },
+  {
+    href: "/numerologie/compatibilitate",
+    category: "Analiză în doi",
+    title: "Compatibilitate numerologică",
+    description:
+      "Compară simultan Calea Vieții și Numărul Destinului pentru două persoane și citește punctele de armonie și zonele de ajustare.",
+    cta: "Verifică compatibilitatea",
+  },
+  {
+    href: "/numerologie/nume-destin",
+    category: "Tabel pitagoreic românesc",
+    title: "Numărul Destinului",
+    description:
+      "Transformă literele numelui complet, inclusiv diacriticele românești, într-o interpretare simbolică despre aptitudini și stil de exprimare.",
+    cta: "Calculează din nume",
+  },
+] as const;
 
 export const metadata: Metadata = {
   title: "SpiritHub.ro - Numerologie și Ghidaj Zilnic",
@@ -91,14 +125,82 @@ export default function DashboardPage() {
 
           <div id="main-content" className="flex flex-col items-center justify-start p-4 md:p-4 lg:p-6 max-w-[1200px] mx-auto">
 
-            {/* Daily Widgets - computed client-side */}
             <Suspense fallback={
               <div className="w-full h-[600px] animate-pulse bg-white/5 rounded-xl" />
             }>
               <DailyWidgetsClient />
             </Suspense>
 
-            <section className="w-full mt-8">
+            <section className="w-full mt-10 space-y-5" aria-labelledby="home-tools-heading">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                <div className="space-y-1">
+                  <h2 id="home-tools-heading" className="text-xl font-semibold text-white">
+                    Instrumente gratuite de numerologie și ghidaj zilnic
+                  </h2>
+                  <p className="text-sm text-[#E0E0E0]/80">
+                    Calcule deterministe în limba română, accesibile imediat în browser, fără cont și
+                    fără date păstrate în profiluri personale.
+                  </p>
+                </div>
+                <Link href="/numerologie" className="text-sm font-medium text-[#A5B4FC] hover:text-white shrink-0">
+                  Toate instrumentele
+                </Link>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                {FEATURED_TOOLS.map((tool) => (
+                  <Link
+                    key={tool.href}
+                    href={tool.href}
+                    className="group rounded-xl border border-white/10 bg-black/20 p-5 transition-colors hover:border-[#9F2BFF]/50 hover:bg-[#9F2BFF]/5"
+                  >
+                    <p className="mb-2 text-xs font-medium uppercase tracking-[0.14em] text-[#A5B4FC]">
+                      {tool.category}
+                    </p>
+                    <h3 className="mb-2 text-base font-semibold text-white group-hover:text-[#A5B4FC]">
+                      {tool.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[#E0E0E0]/80">
+                      {tool.description}
+                    </p>
+                    <div className="mt-4 flex items-center text-sm font-medium text-[#9F2BFF]">
+                      {tool.cta}
+                      <ArrowLeft
+                        className="ml-2 h-4 w-4 rotate-180 transition-transform group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+
+              <Link
+                href="/bioritm"
+                className="group flex flex-col gap-3 rounded-xl border border-white/10 bg-black/20 p-5 transition-colors hover:border-[#9F2BFF]/50 hover:bg-[#9F2BFF]/5 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div className="space-y-1">
+                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#A5B4FC]">
+                    Ritm simbolic zilnic
+                  </p>
+                  <h3 className="text-base font-semibold text-white group-hover:text-[#A5B4FC]">
+                    Urmărește ciclurile fizic, emoțional și intelectual
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#E0E0E0]/80">
+                    Explorează secțiunea dedicată ritmului personal pe 23, 28 și 33 de zile, zilele
+                    de tranziție și temele planetare ale săptămânii.
+                  </p>
+                </div>
+                <span className="inline-flex shrink-0 items-center text-sm font-medium text-[#9F2BFF]">
+                  Deschide secțiunea
+                  <ArrowLeft
+                    className="ml-2 h-4 w-4 rotate-180 transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </span>
+              </Link>
+            </section>
+
+            <section className="w-full mt-10">
               <div className="mb-4 flex items-center justify-between gap-4">
                 <h2 className="text-xl font-semibold text-white">Ghiduri populare</h2>
                 <Link href="/ghiduri" className="text-sm font-medium text-[#A5B4FC] hover:text-white">
@@ -128,6 +230,41 @@ export default function DashboardPage() {
                   </Link>
                 ))}
               </div>
+            </section>
+
+            <section className="w-full mt-10 pb-8" aria-labelledby="home-methodology-heading">
+              <Card className="p-6 space-y-4">
+                <h2 id="home-methodology-heading" className="text-xl font-semibold text-white">
+                  Cum funcționează SpiritHub.ro
+                </h2>
+                <div className="grid gap-4 md:grid-cols-2 text-sm leading-relaxed text-[#E0E0E0]/85">
+                  <p>
+                    SpiritHub.ro este un proiect editorial independent din România care reunește
+                    instrumente de numerologie, teme zilnice și ghiduri scrise clar în limba română.
+                    Calculele sunt deterministe: folosim tabelul pitagoreic adaptat la diacriticele
+                    românești pentru nume, păstrăm numerele maestre 11, 22 și 33 la Calea Vieții și
+                    Destin și aplicăm reducerea 1 la 9 pentru ciclul Anului Personal. Aceleași date
+                    introduse produc mereu același rezultat, direct în browser, fără cont de
+                    utilizator și fără profiluri ascunse.
+                  </p>
+                  <p>
+                    Toate interpretările, fazele lunii și mesajele zilnice au caracter simbolic și
+                    recreativ. Aceste instrumente nu au bază științifică și nu înlocuiesc sfatul
+                    medical, psihologic, juridic sau financiar. Publicăm formulele complete și
+                    exemplele lucrate în fiecare ghid, astfel încât să poți verifica ușor pașii de
+                    calcul. Pentru detalii despre standardul editorial sau pentru a ne trimite
+                    observații, poți consulta paginile{" "}
+                    <Link href="/despre" className="text-[#A5B4FC] underline underline-offset-4 hover:text-white">
+                      Despre
+                    </Link>{" "}
+                    și{" "}
+                    <Link href="/contact" className="text-[#A5B4FC] underline underline-offset-4 hover:text-white">
+                      Contact
+                    </Link>
+                    .
+                  </p>
+                </div>
+              </Card>
             </section>
 
           </div>

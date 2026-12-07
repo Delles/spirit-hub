@@ -37,6 +37,51 @@ export const metadata: Metadata = {
   },
 };
 
+const PLANETARY_DAYS = [
+  {
+    day: "Luni",
+    symbol: "Luna",
+    summary:
+      "Zi asociată cu sensibilitatea, intuiția și observarea reacțiilor emoționale. Este un reper bun pentru a păstra limite clare în discuții și a evita deciziile luate în grabă.",
+  },
+  {
+    day: "Marți",
+    symbol: "Marte",
+    summary:
+      "Zi orientată spre inițiativă, curaj și pași concreți în sarcinile amânate. Accentul simbolic cade pe mișcare, lucru aplicat și fermitate exprimată fără iritare.",
+  },
+  {
+    day: "Miercuri",
+    symbol: "Mercur",
+    summary:
+      "Zi dedicată comunicării, clarității mentale, învățării și organizării informațiilor. Se potrivește pentru dialog practic, verificarea detaliilor și punerea ordinii în notițe.",
+  },
+  {
+    day: "Joi",
+    symbol: "Jupiter",
+    summary:
+      "Zi legată de perspectivă amplă, planificare pe termen lung și deschidere spre studiu. Îndeamnă la obiective curajoase, dar ancorate în pași realiști și măsură.",
+  },
+  {
+    day: "Vineri",
+    symbol: "Venus",
+    summary:
+      "Zi asociată cu relațiile, diplomația, colaborarea și bucuriile simple. Favorizează conversațiile calme, gesturile de apreciere și încheierea echilibrată a săptămânii de lucru.",
+  },
+  {
+    day: "Sâmbătă",
+    symbol: "Saturn",
+    summary:
+      "Zi orientată spre răbdare, structură, disciplină și responsabilitate practică. Este un moment potrivit pentru administrare, ordine și consolidarea proiectelor începute.",
+  },
+  {
+    day: "Duminică",
+    symbol: "Soarele",
+    summary:
+      "Zi asociată cu vitalitatea, claritatea și odihna asumată. Susține încetinirea ritmului, timpul la lumină naturală și refacerea înainte de o nouă săptămână.",
+  },
+] as const;
+
 export default function EnergiaZileiPage() {
   return (
     <>
@@ -46,6 +91,52 @@ export default function EnergiaZileiPage() {
         { name: "Energia Zilei" }
       ]} />
       <EnergiaZileiClient />
+
+      <section
+        className="mx-auto w-full max-w-4xl pb-8"
+        aria-labelledby="planetary-days-heading"
+      >
+        <Card className="space-y-6 p-6">
+          <div className="space-y-2">
+            <h2 id="planetary-days-heading" className="text-xl font-semibold text-white">
+              Cele șapte teme planetare ale săptămânii
+            </h2>
+            <p className="text-sm leading-relaxed text-[#E0E0E0]/85">
+              Energia Zilei pe SpiritHub.ro folosește tradiția celor șapte zile planetare, combinată
+              cu faza lunii calculată determinist pentru data curentă din România. Această temă este
+              aceeași pentru toți cititorii într-o anumită zi a săptămânii și funcționează ca un
+              reper simbolic de reflecție, nu ca o predicție.
+            </p>
+          </div>
+
+          <dl className="grid gap-4 sm:grid-cols-2">
+            {PLANETARY_DAYS.map((item) => (
+              <div
+                key={item.day}
+                className="rounded-xl border border-white/10 bg-black/20 p-4 space-y-1.5"
+              >
+                <dt className="text-sm font-semibold text-white">
+                  {item.day} ({item.symbol})
+                </dt>
+                <dd className="text-xs leading-relaxed text-[#E0E0E0]/80">{item.summary}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="space-y-2 border-t border-white/10 pt-4 text-sm leading-relaxed text-[#E0E0E0]/85">
+            <h3 className="text-base font-semibold text-white">
+              Cum se leagă tema zilei de bioritmul personal
+            </h3>
+            <p>
+              În timp ce tema planetară descrie un cadru general de ritm pentru ziua din calendar,
+              bioritmul personal urmărește trei curbe matematice calculate pornind de la data ta de
+              naștere: ciclul fizic de 23 de zile, ciclul emoțional de 28 de zile și ciclul
+              intelectual de 33 de zile. Citite împreună, cele două perspective oferă un exercițiu
+              recreativ de organizare, fără pretenții științifice sau medicale.
+            </p>
+          </div>
+        </Card>
+      </section>
 
       <aside className="mx-auto w-full max-w-4xl pb-12" aria-labelledby="energia-guides-heading">
         <Card className="space-y-4 p-6">

@@ -86,6 +86,68 @@ export default async function CriticeDaysPage({ searchParams }: PageProps) {
         />
       </Suspense>
 
+      <section
+        className="mx-auto w-full max-w-4xl pb-8"
+        aria-labelledby="critical-threshold-heading"
+      >
+        <Card className="space-y-5 p-6">
+          <div className="space-y-2">
+            <h2 id="critical-threshold-heading" className="text-xl font-semibold text-white">
+              Pragul de ±15% și tipurile de zile critice
+            </h2>
+            <p className="text-sm leading-relaxed text-[#E0E0E0]/85">
+              Fiecare ciclu din bioritm (fizic de 23 de zile, emoțional de 28 de zile și intelectual
+              de 33 de zile) este calculat prin funcția sinus pornind de la numărul total de zile
+              trăite de la data nașterii, cu valori între -100% și +100%. Pe SpiritHub.ro, o zi este
+              marcată ca zi critică atunci când cel puțin o curbă traversează linia zero în banda de
+              tranziție de la -0,15 la +0,15 (între -15% și +15%).
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div className="rounded-xl border border-white/10 bg-black/20 p-4 space-y-1.5">
+              <h3 className="text-sm font-semibold text-white">Zi critică simplă</h3>
+              <p className="text-xs leading-relaxed text-[#E0E0E0]/80">
+                Un singur ciclu (fizic, emoțional sau intelectual) trece prin zona ±15%. Este cea mai
+                frecventă situație pe parcursul unei luni și servește ca reper pentru atenție
+                moderată în domeniul respectiv.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-white/10 bg-black/20 p-4 space-y-1.5">
+              <h3 className="text-sm font-semibold text-white">Zi critică dublă</h3>
+              <p className="text-xs leading-relaxed text-[#E0E0E0]/80">
+                Două cicluri intră simultan în banda de tranziție. Apare mai rar într-un interval de
+                30 de zile și este citită simbolic ca o invitație la ritm temperat, pauze scurte și
+                verificarea detaliilor importante.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-white/10 bg-black/20 p-4 space-y-1.5">
+              <h3 className="text-sm font-semibold text-white">Zi critică triplă</h3>
+              <p className="text-xs leading-relaxed text-[#E0E0E0]/80">
+                Toate cele trei curbe se află în același timp aproape de zero. Este o coincidență
+                matematică rară la scara unui an și rămâne un simplu reper de organizare atentă.
+              </p>
+            </div>
+          </div>
+
+          <p className="text-sm leading-relaxed text-[#E0E0E0]/80">
+            Pentru o listă pe următoarele 30 de zile, calculatorul parcurge fiecare dată calendaristică
+            din România, calculează valorile celor trei funcții sinus și afișează doar zilele în care
+            cel puțin un ciclu intră în intervalul ±0,15. Rezultatul poate fi verificat împreună cu
+            graficul complet din secțiunea principală de bioritm pentru a vedea dacă o curbă urcă
+            spre faza pozitivă sau coboară spre cea de refacere.
+          </p>
+
+          <p className="text-sm leading-relaxed text-[#E0E0E0]/80">
+            Notă metodologică: teoria bioritmurilor are caracter simbolic și recreativ. Zilele
+            critice nu prezic accidente, blocaje sau probleme de sănătate și nu înlocuiesc odihna
+            reală, măsurile de siguranță sau recomandările medicale.
+          </p>
+        </Card>
+      </section>
+
       <aside className="mx-auto w-full max-w-4xl pb-12" aria-labelledby="critice-guides-heading">
         <Card className="space-y-4 p-6">
           <div className="space-y-1">

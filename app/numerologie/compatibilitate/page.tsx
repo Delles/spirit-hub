@@ -111,6 +111,33 @@ export default async function CompatibilitatePage({ searchParams }: PageProps) {
           <CompatibilitateClient />
         </Suspense>
 
+        <section
+          className="container mx-auto px-4 pb-8"
+          aria-labelledby="compatibility-methodology-heading"
+        >
+          <Card className="mx-auto max-w-4xl space-y-4 p-5 sm:p-6">
+            <h2 id="compatibility-methodology-heading" className="text-xl font-semibold text-white">
+              Cum combină calculatorul Calea Vieții și Numărul Destinului
+            </h2>
+            <p className="text-sm leading-relaxed text-[#E0E0E0]/85">
+              Pentru fiecare dintre cele două persoane, calculatorul determină mai întâi Calea
+              Vieții din data nașterii și Numărul Destinului din numele complet, folosind tabelul
+              pitagoreic adaptat la diacriticele românești și păstrând numerele maestre 11, 22 și
+              33. Apoi compară separat cele două Căi ale Vieții și cele două Numere ale Destinului
+              pe o scală deterministă de la 0 la 100 (numere identice, perechi complementare,
+              combinații neutre, perechi care cer ajustare și corelații cu numere maestre).
+            </p>
+            <p className="text-sm leading-relaxed text-[#E0E0E0]/85">
+              Scorul general afișat este media celor două comparații și este încadrat în patru benzi
+              orientative: scăzută, medie, bună sau excelentă. Aceleași date introduse produc mereu
+              același scor, iar rezultatul poate fi deschis prin link direct fără cont de utilizator.
+              Interpretarea are caracter simbolic și recreativ: servește ca pretext de discuție
+              despre ritm comun, puncte de armonie și stiluri de comunicare, nu ca verdict sau
+              predicție despre viitorul unei relații.
+            </p>
+          </Card>
+        </section>
+
         <aside className="container mx-auto px-4 pb-8" aria-labelledby="compatibility-guide-title">
           <Card className="mx-auto max-w-4xl p-5 sm:p-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

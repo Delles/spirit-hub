@@ -70,6 +70,34 @@ export default function NumeDestinPage() {
           <NumeDestinClient />
         </Suspense>
 
+        <section
+          className="container mx-auto px-4 pb-8"
+          aria-labelledby="destiny-methodology-heading"
+        >
+          <Card className="mx-auto max-w-4xl space-y-4 p-5 sm:p-6">
+            <h2 id="destiny-methodology-heading" className="text-xl font-semibold text-white">
+              Metoda pitagoreică pentru Numărul Destinului
+            </h2>
+            <p className="text-sm leading-relaxed text-[#E0E0E0]/85">
+              Calculatorul transformă fiecare literă din numele complet într-o cifră de la 1 la 9
+              după sistemul pitagoreic adaptat alfabetului românesc: A, J, S au valoarea 1; B, K, T
+              au valoarea 2; C, L, U au valoarea 3; D, M, V au valoarea 4; E, N, W au valoarea 5;
+              F, O, X au valoarea 6; G, P, Y au valoarea 7; H, Q, Z au valoarea 8; iar I și R au
+              valoarea 9. Diacriticele păstrează valoarea literei de bază: Ă și Â = 1, Î = 9, Ș = 1,
+              Ț = 2.
+            </p>
+            <p className="text-sm leading-relaxed text-[#E0E0E0]/85">
+              Exemplu: pentru Ion Popescu se adună valorile literelor (9 + 6 + 5 + 7 + 6 + 7 + 5 + 1
+              + 3 + 3 = 52), iar suma se reduce la 5 + 2 = 7. Dacă totalul intermediar sau final
+              ajunge exact la 11, 22 sau 33, numărul este păstrat ca număr maestru. Caracterele
+              precum spațiile, cratimele sau cifrele sunt ignorate automat în calcul. Poți testa atât
+              numele complet de la naștere, cât și numele actual după schimbare sau căsătorie,
+              tratând rezultatul ca un exercițiu simbolic și recreativ de reflecție, fără pretenții
+              științifice sau predictive.
+            </p>
+          </Card>
+        </section>
+
         <aside className="container mx-auto px-4 pb-8" aria-labelledby="destiny-guide-title">
           <Card className="mx-auto max-w-4xl p-5 sm:p-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -82,7 +110,7 @@ export default function NumeDestinPage() {
                     Cum se transformă literele numelui în număr?
                   </h2>
                   <p className="text-sm leading-relaxed text-[#E0E0E0]/80">
-                    Vezi tabelul 1–9, un exemplu complet și limitele interpretării numerologice.
+                    Vezi tabelul 1 la 9, un exemplu complet și limitele interpretării numerologice.
                   </p>
                 </div>
               </div>

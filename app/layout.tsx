@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { DailyContentProvider } from "@/components/providers/daily-content-provider";
+import { SiteHeader } from "@/components/layout/site-header";
 import { LegalFooter } from "@/components/layout/legal-footer";
 import { AdsenseScript } from "@/components/monetization/adsense-script";
 
@@ -98,6 +99,7 @@ export default function RootLayout({
         />
       </head>
       <body className={`${inter.variable} ${cinzel.variable} font-sans antialiased`}>
+        <SiteHeader />
         <DailyContentProvider>
           {children}
         </DailyContentProvider>
