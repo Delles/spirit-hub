@@ -250,3 +250,21 @@ Use this file for dated decisions that affect traffic, SEO, retention, or revenu
 - Expected result: Eliminate thin-page and navigation signals for AdSense review while capturing long-tail Romanian search demand across 21 new static numerology pages and deeper guides.
 - Review date: 2026-12-28 to 2027-01-05 (check Search Console indexing across all 45 URLs and Cloudflare Web Analytics trend, verify Cloudflare Email Routing for `contact@spirithub.ro`, then request AdSense review).
 - Outcome: Verified locally (`bun test` 50 pass, `typecheck`, `lint`, `build`, `CLOUD_RUN_BUILD=true`, 45-URL SSR audit, desktop and mobile browser QA) and deployed to Cloud Run on `2026-12-07`.
+
+## 2026-12-07 - Enable $0 Cloudflare edge caching for static HTML and OG PNGs
+
+- Evidence:
+  - Cloudflare Zone Analytics (`Nov 30 to Dec 7`, `15.44k` requests) measured a `10.65%` request cache hit rate (`7.44k` `Dynamic`), paired with Cloud Run `min=0` scaling and Cloudflare Web Analytics P75 FCP of `4,140 ms` and Page Load of `7,654 ms`.
+  - Live baseline HTTP probes on `https://www.spirithub.ro` showed `cf-cache-status: DYNAMIC` across all static HTML routes (`Cache-Control: s-maxage=31536000`), `/numerologie/compatibilitate` (`private, no-cache, no-store`), `/sitemap.xml`, `/ads.txt`, and `/api/og/calea-vietii/3` (`2,952.6 ms` to `5,341.5 ms` TTFB despite `s-maxage=2592000`).
+  - Route audit identified two caching hazards for a naive catch-all rule: Next.js App Router returns `text/x-component` on the same URL when `RSC: 1` is present (`Vary: rsc, next-router-*`, which Cloudflare Free ignores), and `/mesaj-zilnic` plus `/bioritm/critice` are `force-dynamic` server-rendered routes that depend on Bucharest calendar date or `?date=`.
+- Decision:
+  - Deploy two Free-plan (`$0`) Cloudflare Cache Rules in ruleset `81976b4d25034f5994604f1074a28fb5` (`http_request_cache_settings`) instead of modifying origin code or paying for min-instances.
+  - Exclude `/api/*`, `/_next/*`, `/mesaj-zilnic`, `/bioritm/critice`, `?_rsc`, and all Next.js RSC/router headers (`rsc`, `next-router-prefetch`, `next-router-segment-prefetch`, `next-router-state-tree`, `next-action`) from HTML edge caching.
+  - Override Edge TTL to `1 day` (`86400s`) for HTTP `200` only (`300-599` set to `No cache`) so static routes do not stick for 1 year (`s-maxage=31536000`), while `/numerologie/compatibilitate` and `/numerologie/calea-vietii` (`200` static HTML, `307` invalid-param redirects) edge-cache cleanly and keep `Browser TTL: Respect origin` for instant deploy purge propagation.
+  - Cache `/api/og/*` in a second rule respecting origin `Cache-Control` (`30d`).
+- Change made:
+  - Created Rule 1 `Cache static HTML and XML pages` (`7399a0d76296448ebbd39ad9f8d61188`) and Rule 2 `Cache dynamic OG PNG images` (`196cb0e2988546ccacb198e5f5050ef6`) on Cloudflare zone `spirithub.ro` (`b13d899fa0d5a42855fcdfee97998d6c`).
+  - Documented post-deploy Cloudflare cache purge reminder in `docs/dev-brief.md`.
+- Expected result: Serve static HTML and OG images directly from local Cloudflare POPs (such as Bucharest `OTP`), cutting P75 FCP below `1,000 ms` and eliminating most Cloud Run `min=0` wakeups at `$0`.
+- Review date: 2026-12-14 (check 7-day Cloudflare Zone Analytics cache hit rate and Cloudflare Web Analytics P75 FCP / LCP / Page Load).
+- Outcome: Live verification (`16/16` safety assertions, `0` failures) confirmed `cf-cache-status: HIT` with persistent `Age` across `/`, `/bioritm`, `/numerologie/compatibilitate`, `/numerologie/an-personal`, `/ghiduri/*`, `/numerologie/calea-vietii/7`, `/ads.txt`, `/sitemap.xml`, and `/api/og/calea-vietii/3`. Pure edge wait time at `OTP` dropped to `20.5 ms` to `40.4 ms` (`67.0 ms` to `85.4 ms` full cold-TLS TTFB, vs `128.3 ms` warm origin wait on uncached `/mesaj-zilnic`), and `/api/og/calea-vietii/3` dropped from `2,952.6 ms` to `5,341.5 ms` down to `68.9 ms` TTFB (`29.6 ms` pure edge wait). Confirmed zero RSC cache poisoning, `DYNAMIC` preserved on `/mesaj-zilnic`, `/bioritm/critice`, `/api/health`, and `RSC: 1` requests, `307` and `404` uncached, and both Cloudflare Web Analytics beacon and AdSense script intact on cached `HIT` HTML.
