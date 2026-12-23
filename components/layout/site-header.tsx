@@ -186,7 +186,7 @@ export function SiteHeader() {
   return (
     <header ref={headerRef} className="site-header">
       <nav ref={navRef} className="site-nav" aria-label="Navigare principală">
-        <Link href="/" className="site-logo">
+        <Link href="/" prefetch={false} className="site-logo">
           SpiritHub.ro
         </Link>
 
@@ -209,6 +209,7 @@ export function SiteHeader() {
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  prefetch={false}
                   className="site-menu-link"
                   aria-current={isCurrent ? "page" : undefined}
                 >

@@ -5,10 +5,18 @@ const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === "true",
 });
 
+const STATIC_ASSET_CACHE_HEADERS = [
+  {
+    key: "Cache-Control",
+    value: "public, max-age=2592000, stale-while-revalidate=86400",
+  },
+];
+
 const nextConfig: NextConfig = {
   /* config options here */
   output: process.env.CLOUD_RUN_BUILD === "true" ? "standalone" : undefined,
   compress: true,
+  htmlLimitedBots: /.*/,
   // Security headers
   async headers() {
     return [
@@ -28,6 +36,22 @@ const nextConfig: NextConfig = {
             value: 'camera=(), microphone=(), geolocation=()',
           },
         ],
+      },
+      {
+        source: '/images/:path*',
+        headers: STATIC_ASSET_CACHE_HEADERS,
+      },
+      {
+        source: '/og-image.jpg',
+        headers: STATIC_ASSET_CACHE_HEADERS,
+      },
+      {
+        source: '/icon-192.png',
+        headers: STATIC_ASSET_CACHE_HEADERS,
+      },
+      {
+        source: '/icon-512.png',
+        headers: STATIC_ASSET_CACHE_HEADERS,
       },
     ];
   },

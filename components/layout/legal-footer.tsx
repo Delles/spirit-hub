@@ -18,7 +18,7 @@ export function LegalFooter() {
         <p>SpiritHub.ro oferă conținut simbolic pentru reflecție personală și divertisment.</p>
         <nav className="flex flex-wrap gap-x-4 gap-y-2" aria-label="Linkuri utile și legale">
           {FOOTER_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className="hover:text-white">
+            <Link key={link.href} href={link.href} prefetch={false} className="hover:text-white">
               {link.label}
             </Link>
           ))}

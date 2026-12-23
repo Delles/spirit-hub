@@ -35,18 +35,12 @@ Update this file whenever a task is completed or a new blocker appears.
 
 - Status: complete
 - URL: `https://www.spirithub.ro/sitemap.xml`
-- Evidence update (`2026-11-19`): Sitemap status `Success`, last read `2026-11-16`, `20` discovered pages (will update to `21` after `/bioritm/compatibilitate` recrawl).
+- Evidence update (`2026-12-23`): Sitemap status `Success`, last downloaded `2026-12-17`, `45` submitted URLs, `0` warnings, `0` errors.
 
 ### Request indexing for core and unindexed pages
 
-- Status: all 6 priority URLs (4 biorhythm + 2 Sprint 3 Personal Year) requested manually on `2026-11-19`; around `2026-11-26`, recheck indexing status for all 6 in Search Console.
-- Evidence (`2026-11-19`): Automated URL Inspection confirmed `https://www.spirithub.ro/bioritm/compatibilitate` was `URL is not on Google` (`N/A` last crawl) before hitting a Google human-verification gate. Owner then manually requested indexing in Search Console for:
-  - `https://www.spirithub.ro/bioritm/compatibilitate` (new route targeting 281+ impressions)
-  - `https://www.spirithub.ro/ghiduri/ce-este-bioritmul`
-  - `https://www.spirithub.ro/ghiduri/zile-critice-in-bioritm`
-  - `https://www.spirithub.ro/ghiduri/energia-zilei-cum-sa-o-folosesti`
-  - `https://www.spirithub.ro/numerologie/an-personal` (Sprint 3, requested `2026-11-19`)
-  - `https://www.spirithub.ro/ghiduri/ce-este-anul-personal-in-numerologie` (Sprint 3, requested `2026-11-19`)
+- Status: complete (`45 / 45` sitemap routes `Submitted and indexed` as of `2026-12-23`).
+- Evidence (`2026-12-23`): Automated GSC URL Inspection API sweep across all `45` sitemap URLs plus `http://spirithub.ro/` and `https://spirithub.ro/` confirmed `45 / 45` (`100%`) `PASS` / `Submitted and indexed`, including all `21` Sprint 4 numerology reference pages, `/contact`, `/bioritm/compatibilitate`, `/numerologie/an-personal`, and all `7` guides. Both apex URLs report `Page with redirect` -> `https://www.spirithub.ro/` (last crawled `2026-12-20`). `9` older URLs still show pre-`2026-12-07` `lastCrawlTime`, and `4` dynamic routes (`/numerologie/calea-vietii`, `/numerologie/compatibilitate`, `/bioritm/critice`, `/mesaj-zilnic`) showed `userCanonical: null` due to Next.js 16 streaming metadata (fixed locally via `htmlLimitedBots: /.*/`, pending deploy).
 
 ---
 

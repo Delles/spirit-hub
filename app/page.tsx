@@ -113,7 +113,7 @@ export default function DashboardPage() {
           </a>
 
           {/* Page Hero / Header Section */}
-          <div className="text-center pt-8 pb-4 space-y-2 animate-fade-in">
+          <div className="text-center pt-8 pb-4 space-y-2">
             <h1 className="text-[#E0E0E0] uppercase tracking-[0.2em] text-sm font-medium">
               Energia Zilei
             </h1>
@@ -142,7 +142,7 @@ export default function DashboardPage() {
                     fără date păstrate în profiluri personale.
                   </p>
                 </div>
-                <Link href="/numerologie" className="text-sm font-medium text-[#A5B4FC] hover:text-white shrink-0">
+                <Link href="/numerologie" prefetch={false} className="text-sm font-medium text-[#A5B4FC] hover:text-white shrink-0">
                   Toate instrumentele
                 </Link>
               </div>
@@ -152,6 +152,7 @@ export default function DashboardPage() {
                   <Link
                     key={tool.href}
                     href={tool.href}
+                    prefetch={false}
                     className="group rounded-xl border border-white/10 bg-black/20 p-5 transition-colors hover:border-[#9F2BFF]/50 hover:bg-[#9F2BFF]/5"
                   >
                     <p className="mb-2 text-xs font-medium uppercase tracking-[0.14em] text-[#A5B4FC]">
@@ -176,6 +177,7 @@ export default function DashboardPage() {
 
               <Link
                 href="/bioritm"
+                prefetch={false}
                 className="group flex flex-col gap-3 rounded-xl border border-white/10 bg-black/20 p-5 transition-colors hover:border-[#9F2BFF]/50 hover:bg-[#9F2BFF]/5 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="space-y-1">
@@ -203,7 +205,7 @@ export default function DashboardPage() {
             <section className="w-full mt-10">
               <div className="mb-4 flex items-center justify-between gap-4">
                 <h2 className="text-xl font-semibold text-white">Ghiduri populare</h2>
-                <Link href="/ghiduri" className="text-sm font-medium text-[#A5B4FC] hover:text-white">
+                <Link href="/ghiduri" prefetch={false} className="text-sm font-medium text-[#A5B4FC] hover:text-white">
                   Toate ghidurile
                 </Link>
               </div>
@@ -212,6 +214,7 @@ export default function DashboardPage() {
                   <Link
                     key={guide.slug}
                     href={`/ghiduri/${guide.slug}`}
+                    prefetch={false}
                     className="group rounded-lg border border-white/10 bg-black/20 p-4 transition-colors hover:border-[#9F2BFF]/50 hover:bg-[#9F2BFF]/5"
                   >
                     <p className="mb-2 text-xs font-medium uppercase tracking-[0.14em] text-[#A5B4FC]">
@@ -254,11 +257,11 @@ export default function DashboardPage() {
                     exemplele lucrate în fiecare ghid, astfel încât să poți verifica ușor pașii de
                     calcul. Pentru detalii despre standardul editorial sau pentru a ne trimite
                     observații, poți consulta paginile{" "}
-                    <Link href="/despre" className="text-[#A5B4FC] underline underline-offset-4 hover:text-white">
+                    <Link href="/despre" prefetch={false} className="text-[#A5B4FC] underline underline-offset-4 hover:text-white">
                       Despre
                     </Link>{" "}
                     și{" "}
-                    <Link href="/contact" className="text-[#A5B4FC] underline underline-offset-4 hover:text-white">
+                    <Link href="/contact" prefetch={false} className="text-[#A5B4FC] underline underline-offset-4 hover:text-white">
                       Contact
                     </Link>
                     .
