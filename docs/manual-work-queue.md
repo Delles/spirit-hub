@@ -40,7 +40,7 @@ Update this file whenever a task is completed or a new blocker appears.
 ### Request indexing for core and unindexed pages
 
 - Status: complete (`45 / 45` sitemap routes `Submitted and indexed` as of `2026-12-23`).
-- Evidence (`2026-12-23`): Automated GSC URL Inspection API sweep across all `45` sitemap URLs plus `http://spirithub.ro/` and `https://spirithub.ro/` confirmed `45 / 45` (`100%`) `PASS` / `Submitted and indexed`, including all `21` Sprint 4 numerology reference pages, `/contact`, `/bioritm/compatibilitate`, `/numerologie/an-personal`, and all `7` guides. Both apex URLs report `Page with redirect` -> `https://www.spirithub.ro/` (last crawled `2026-12-20`). `9` older URLs still show pre-`2026-12-07` `lastCrawlTime`, and `4` dynamic routes (`/numerologie/calea-vietii`, `/numerologie/compatibilitate`, `/bioritm/critice`, `/mesaj-zilnic`) showed `userCanonical: null` due to Next.js 16 streaming metadata (fixed locally via `htmlLimitedBots: /.*/`, pending deploy).
+- Evidence (`2026-12-23`): Automated GSC URL Inspection API sweep across all `45` sitemap URLs plus `http://spirithub.ro/` and `https://spirithub.ro/` confirmed `45 / 45` (`100%`) `PASS` / `Submitted and indexed`, including all `21` Sprint 4 numerology reference pages, `/contact`, `/bioritm/compatibilitate`, `/numerologie/an-personal`, and all `7` guides. Both apex URLs report `Page with redirect` -> `https://www.spirithub.ro/` (last crawled `2026-12-20`). `9` older URLs still show pre-`2026-12-07` `lastCrawlTime`, and `4` dynamic routes (`/numerologie/calea-vietii`, `/numerologie/compatibilitate`, `/bioritm/critice`, `/mesaj-zilnic`) showed `userCanonical: null` due to Next.js 16 streaming metadata (fixed and verified live in `<head>` on `spirithub-web-00004-rkk`).
 
 ---
 
