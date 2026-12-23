@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     question: "Cum se calculează Numărul Căii Vieții?",
-    answer: "Se adună toate cifrele din data nașterii (zi, lună, an) până se obține un singur digit (1-9), cu excepția numerelor maestre 11, 22 și 33 care nu se reduc. De exemplu, pentru 25.12.1990: 2+5 + 1+2 + 1+9+9+0 = 7 + 3 + 19 (1+9=10=1) = 7+3+1 = 11."
+    answer: "Se adună toate cifrele din data nașterii (zi, lună, an) până se obține o singură cifră (1-9), cu excepția numerelor maestre 11, 22 și 33 care nu se reduc. De exemplu, pentru 25.12.1990: 2+5 + 1+2 + 1+9+9+0 = 7 + 3 + 19 (1+9=10=1) = 7+3+1 = 11."
   },
   {
     question: "Ce înseamnă dacă am un Număr Maestru (11, 22, 33)?",

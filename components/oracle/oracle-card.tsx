@@ -42,9 +42,9 @@ export function OracleCard({ oracle, className }: OracleCardProps) {
                             Mesajul Universului
                         </div>
 
-                        <h1 className="text-3xl sm:text-4xl font-bold font-heading mb-6 text-transparent bg-clip-text bg-gradient-to-b from-white to-white/80">
+                        <h2 className="text-3xl sm:text-4xl font-bold font-heading mb-6 text-transparent bg-clip-text bg-gradient-to-b from-white to-white/80">
                             {oracle.title}
-                        </h1>
+                        </h2>
 
                         {/* Insight */}
                         <div className="prose prose-invert prose-p:text-lg prose-p:leading-relaxed text-white/90 max-w-md mx-auto">

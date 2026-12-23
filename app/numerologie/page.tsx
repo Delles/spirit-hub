@@ -40,7 +40,7 @@ const numerologieFAQs = [
   {
     question: "Cum se calculează Numărul Căii Vieții?",
     answer:
-      "Numărul Căii Vieții se calculează adunând toate cifrele din data nașterii tale până când obții un singur digit (sau un număr master: 11, 22, 33). De exemplu, pentru 15 august 1990: 1+5+8+1+9+9+0 = 33, care este un număr master și rămâne așa.",
+      "Numărul Căii Vieții se calculează reducând separat ziua, luna și anul nașterii la o singură cifră (păstrând numerele maestre 11, 22 și 33), apoi adunând și reducând rezultatul final. De exemplu, pentru 15 august 1990: ziua 15 devine 1 + 5 = 6, luna este 8, iar anul 1990 devine 1 + 9 + 9 + 0 = 19, apoi 1 + 9 = 10 și 1 + 0 = 1. Suma componentelor este 6 + 8 + 1 = 15, care se reduce la 1 + 5 = 6.",
   },
   {
     question: "Care este diferența dintre Calea Vieții și Numărul Destinului?",

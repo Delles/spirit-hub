@@ -241,7 +241,6 @@ export function calculateCompatibility(num1: number, num2: number): number {
     [2, 5],
     [2, 7],
     [2, 9],
-    [3, 4],
     [3, 5],
     [3, 7],
     [3, 8],

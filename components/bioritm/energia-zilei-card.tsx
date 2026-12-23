@@ -36,9 +36,9 @@ export function EnergiaZileiCard({ energia, moonGuide, className }: EnergiaZilei
             <p className="text-xs uppercase tracking-[0.2em] text-white/60 mb-2 font-medium">
               {energia.hero.subtitle}
             </p>
-            <h1 className="text-3xl lg:text-4xl font-bold mb-3 font-heading tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-white/80">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-3 font-heading tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-white/80">
               {energia.hero.title}
-            </h1>
+            </h2>
             <p className="text-lg text-white/90 font-serif italic max-w-md mx-auto leading-relaxed">
               &ldquo;{energia.hero.headline}&rdquo;
             </p>

@@ -11,13 +11,13 @@ import { AdsenseScript } from "@/components/monetization/adsense-script";
 
 const inter = Inter({
   variable: "--font-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600", "700"],
 });
 
 const cinzel = Cinzel({
   variable: "--font-heading",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["700"],
 });
 

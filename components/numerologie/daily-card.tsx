@@ -83,14 +83,14 @@ export function DailyCard({ number, interpretation, date }: DailyCardProps) {
                         </div>
 
                         {/* Subtitle - More subtle */}
-                        <h2 className="text-xs font-bold tracking-[0.2em] uppercase opacity-70 mb-2">
+                        <p className="text-xs font-bold tracking-[0.2em] uppercase opacity-70 mb-2">
                             {interpretation.hero.subtitle}
-                        </h2>
+                        </p>
 
                         {/* Title - Clean & Elegant */}
-                        <h1 className="text-4xl font-bold mb-3 font-heading tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-white/80 drop-shadow-sm">
+                        <h2 className="text-4xl font-bold mb-3 font-heading tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-white/80 drop-shadow-sm">
                             {interpretation.hero.title}
-                        </h1>
+                        </h2>
 
                         {/* Date Display */}
                         <div className="mb-4">
