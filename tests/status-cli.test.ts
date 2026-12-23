@@ -4,6 +4,7 @@ import {
   computeCacheHitRate,
   formatHumanReport,
   parseEnvContent,
+  parseFunnelSqlResponse,
   type StatusReport,
 } from "../scripts/status";
 
@@ -91,6 +92,26 @@ describe("status CLI helpers", () => {
           },
         },
       },
+      funnel: {
+        status: "ok",
+        days: 7,
+        dataset: "spirithub_events",
+        totalEvents: 57,
+        rows: [
+          {
+            event: "calc_complete",
+            tool: "bioritm",
+            count: 42,
+            returningCount: 15,
+          },
+          {
+            event: "share_click",
+            tool: "calea-vietii",
+            count: 15,
+            returningCount: 6,
+          },
+        ],
+      },
     };
 
     const output = formatHumanReport(report);
@@ -98,6 +119,7 @@ describe("status CLI helpers", () => {
     const zoneLine = lines.find((line) => line.includes("zone:"));
     const rumIdx = lines.findIndex((line) => line.includes("  rum:"));
     const rumRoIdx = lines.findIndex((line) => line.includes("  rum(RO):"));
+    const funnelIdx = lines.findIndex((line) => line === "4. Funnel: ok");
 
     expect(zoneLine).toContain("bytesCached=75%");
     expect(rumIdx).toBeGreaterThan(-1);
@@ -107,5 +129,98 @@ describe("status CLI helpers", () => {
     expect(lines[rumRoIdx]).toContain("LCP=1050ms");
     expect(lines[rumRoIdx]).toContain("INP=60ms");
     expect(lines[rumRoIdx]).toContain("CLS=0.01");
+    expect(funnelIdx).toBeGreaterThan(rumRoIdx);
+    expect(lines[funnelIdx + 1]).toContain("dataset=spirithub_events total=57 (window=7d)");
+    expect(lines[funnelIdx + 2]).toContain(
+      "event: calc_complete tool=bioritm count=42 returning=15"
+    );
+  });
+
+  test("parseFunnelSqlResponse parses Analytics Engine SQL JSON rows, no_data, and errors", () => {
+    expect(
+      parseFunnelSqlResponse(
+        {
+          data: [
+            {
+              event: "calc_complete",
+              tool: "bioritm",
+              count: "120",
+              returning_count: "34",
+            },
+            {
+              blob1: "guide_to_tool_click",
+              blob3: "an-personal",
+              count: 18,
+              returningCount: 5,
+            },
+          ],
+        },
+        7,
+        "spirithub_events"
+      )
+    ).toEqual({
+      status: "ok",
+      days: 7,
+      dataset: "spirithub_events",
+      totalEvents: 138,
+      rows: [
+        {
+          event: "calc_complete",
+          tool: "bioritm",
+          count: 120,
+          returningCount: 34,
+        },
+        {
+          event: "guide_to_tool_click",
+          tool: "an-personal",
+          count: 18,
+          returningCount: 5,
+        },
+      ],
+    });
+
+    expect(parseFunnelSqlResponse({ data: [] }, 7, "spirithub_events")).toEqual({
+      status: "no_data",
+      days: 7,
+      dataset: "spirithub_events",
+    });
+
+    expect(
+      parseFunnelSqlResponse(
+        { errors: [{ message: "Table spirithub_events does not exist" }] },
+        7,
+        "spirithub_events"
+      )
+    ).toEqual({
+      status: "no_data",
+      days: 7,
+      dataset: "spirithub_events",
+    });
+
+    expect(
+      parseFunnelSqlResponse({ unexpected: true }, 7, "spirithub_events")
+    ).toEqual({
+      status: "error",
+      error: "Missing data array in Cloudflare Analytics Engine SQL response",
+    });
+  });
+
+  test("formatHumanReport prints no_data funnel state cleanly", () => {
+    const report: StatusReport = {
+      generatedAt: "2026-12-23T09:00:00.000Z",
+      days: 7,
+      production: { ok: true, checks: [] },
+      searchConsole: { status: "not_configured", hint: "hint" },
+      cloudflare: { status: "not_configured", hint: "hint" },
+      funnel: {
+        status: "no_data",
+        days: 7,
+        dataset: "spirithub_events",
+      },
+    };
+
+    const output = formatHumanReport(report);
+    expect(output).toContain("4. Funnel: no_data");
+    expect(output).toContain("dataset=spirithub_events window=7d (no events recorded yet)");
   });
 });

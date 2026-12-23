@@ -2,6 +2,7 @@
 
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { getLifePathResult } from "@/lib/numerology-results";
+import { trackTelemetryEvent } from "@/lib/telemetry";
 import { NumerologyForm, type NumerologyFormData } from "@/components/numerologie/numerology-form";
 import { LifePathCard } from "@/components/numerologie/life-path-card";
 import { LoadingSpinner } from "@/components/shared/loading-spinner";
@@ -38,6 +39,11 @@ export default function CaleaVietiiClient() {
 
   const handleSubmit = (data: NumerologyFormData) => {
     if (data.type === "lifePath") {
+      trackTelemetryEvent({
+        event: "calc_complete",
+        route: pathname,
+        tool: "calea-vietii",
+      });
       // Update URL - derived values will automatically reflect the new params
       const params = new URLSearchParams(searchParams);
       params.set("date", data.birthDate);

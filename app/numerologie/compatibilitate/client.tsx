@@ -2,6 +2,7 @@
 
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { getCompatibilityResult } from "@/lib/numerology-results";
+import { trackTelemetryEvent } from "@/lib/telemetry";
 import { NumerologyForm, type NumerologyFormData } from "@/components/numerologie/numerology-form";
 import { CompatibilityCard } from "@/components/numerologie/compatibility-card";
 import { LoadingSpinner } from "@/components/shared/loading-spinner";
@@ -45,6 +46,11 @@ export default function CompatibilitateClient() {
 
   const handleSubmit = (data: NumerologyFormData) => {
     if (data.type === "compatibility") {
+      trackTelemetryEvent({
+        event: "calc_complete",
+        route: pathname,
+        tool: "compatibilitate",
+      });
       // Update URL for shareable link - derived values will automatically reflect the new params
       const params = new URLSearchParams();
       params.set("name1", data.name1);

@@ -9,6 +9,7 @@ import { ShareButton } from "@/components/shared/share-button";
 import { ErrorMessage } from "@/components/shared/error-message";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { trackTelemetryEvent } from "@/lib/telemetry";
 
 interface CriticalDaysViewProps {
     criticalDays: Array<{
@@ -29,6 +30,11 @@ export default function CriticalDaysView({
     const showResults = hasSubmitted && criticalDays !== null;
 
     const handleSubmit = (birth: string) => {
+        trackTelemetryEvent({
+            event: "calc_complete",
+            route: pathname,
+            tool: "bioritm-critice",
+        });
         // Update URL - server will compute on next render
         // Critical days only needs birth date.
         const params = new URLSearchParams();

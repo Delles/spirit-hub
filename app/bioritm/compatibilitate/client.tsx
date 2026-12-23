@@ -27,6 +27,7 @@ import {
   getBucharestCalendarDate,
   parseCalendarDate,
 } from "@/lib/bucharest-calendar";
+import { trackTelemetryEvent } from "@/lib/telemetry";
 
 interface FormErrors {
   date1?: string;
@@ -105,6 +106,11 @@ export default function BiorhythmCompatibilityClient() {
 
     setErrors({});
     setLiveAnnouncement("");
+    trackTelemetryEvent({
+      event: "calc_complete",
+      route: pathname,
+      tool: "bioritm-compatibilitate",
+    });
     const params = new URLSearchParams();
     params.set("date1", date1);
     params.set("date2", date2);

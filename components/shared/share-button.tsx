@@ -3,6 +3,12 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Share2, Check, Link, Image as ImageIcon, Download, X, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { trackTelemetryEvent } from "@/lib/telemetry";
+import {
+  resolveToolFromPath,
+  resolveToolFromShareContentType,
+  type ShareMethod,
+} from "@/lib/telemetry-schema";
 import { cn } from "@/lib/utils";
 
 export type ShareContentType =
@@ -134,6 +140,20 @@ export function ShareButton({
     }
   }, [isOpen]);
 
+  const trackShare = useCallback(
+    (method: ShareMethod) => {
+      const tool =
+        (contentType ? resolveToolFromShareContentType(contentType) : null) ??
+        (typeof window !== "undefined"
+          ? resolveToolFromPath(window.location.pathname)
+          : null);
+      if (tool !== null) {
+        trackTelemetryEvent({ event: "share_click", tool, method });
+      }
+    },
+    [contentType]
+  );
+
   const handleShareLink = async () => {
     const shareData = {
       title,
@@ -145,6 +165,7 @@ export function ShareButton({
     if (canShareLinks && navigator.share) {
       try {
         await navigator.share(shareData);
+        trackShare("native");
         setIsOpen(false);
         return;
       } catch (err) {
@@ -159,6 +180,7 @@ export function ShareButton({
     // Fallback: copy to clipboard (works on desktop and mobile)
     try {
       await navigator.clipboard.writeText(url);
+      trackShare("copy");
       setLinkShared(true);
       setTimeout(() => {
         setLinkShared(false);
@@ -187,6 +209,7 @@ export function ShareButton({
           files: [file],
           title,
         });
+        trackShare("image");
         setIsOpen(false);
         return;
       }
@@ -199,6 +222,7 @@ export function ShareButton({
 
     // Fallback: download the image
     downloadBlob(imageBlob, `spirithub-${contentType}.png`);
+    trackShare("image");
     setIsOpen(false);
   };
 

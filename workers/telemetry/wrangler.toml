@@ -1,0 +1,11 @@
+name = "spirithub-telemetry"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+routes = [
+  { pattern = "www.spirithub.ro/api/e", zone_name = "spirithub.ro" }
+]
+
+[[analytics_engine_datasets]]
+binding = "EVENTS"
+dataset = "spirithub_events"

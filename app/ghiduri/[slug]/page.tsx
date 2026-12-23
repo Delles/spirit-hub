@@ -5,6 +5,7 @@ import { ArrowLeft, Clock } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { AdSlot } from "@/components/monetization/ad-slot";
 import { FAQSection } from "@/components/shared/faq-section";
+import { GuideCtaLink } from "@/components/shared/guide-cta-link";
 import { JsonLd, type ArticleJsonLd } from "@/components/shared/json-ld";
 import { BreadcrumbSchema } from "@/components/shared/breadcrumb-schema";
 import { adSlots } from "@/config/monetization";
@@ -135,13 +136,13 @@ export default async function GuidePage({ params }: GuidePageProps) {
           </p>
           <h2 className="mb-2 text-xl font-semibold text-white">{guide.cta.label}</h2>
           <p className="mb-4 text-[#E0E0E0]/80">{guide.cta.text}</p>
-          <Link
+          <GuideCtaLink
             href={guide.cta.href}
             className="inline-flex items-center rounded-md bg-[#9F2BFF] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#8A24E0]"
           >
             Deschide calculatorul
             <ArrowLeft className="ml-2 h-4 w-4 rotate-180" aria-hidden="true" />
-          </Link>
+          </GuideCtaLink>
         </Card>
 
         <div className="space-y-8">

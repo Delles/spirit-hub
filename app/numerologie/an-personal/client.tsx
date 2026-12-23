@@ -47,6 +47,7 @@ import {
   MAX_PERSONAL_YEAR,
   MIN_PERSONAL_YEAR,
 } from "@/lib/personal-year";
+import { trackTelemetryEvent } from "@/lib/telemetry";
 import { cn } from "@/lib/utils";
 
 interface FormErrors {
@@ -182,6 +183,11 @@ export default function PersonalYearClient() {
 
     setErrors({});
     setLiveAnnouncement("");
+    trackTelemetryEvent({
+      event: "calc_complete",
+      route: pathname,
+      tool: "an-personal",
+    });
     const params = new URLSearchParams();
     params.set("date", birthDate);
     params.set("year", String(targetYear));

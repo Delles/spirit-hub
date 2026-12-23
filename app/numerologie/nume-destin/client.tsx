@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { getDestinyResult } from "@/lib/numerology-results";
+import { trackTelemetryEvent } from "@/lib/telemetry";
 import { NumerologyForm, type NumerologyFormData } from "@/components/numerologie/numerology-form";
 import { DestinyCard } from "@/components/numerologie/destiny-card";
 import { LoadingSpinner } from "@/components/shared/loading-spinner";
@@ -39,6 +40,11 @@ export default function NumeDestinClient() {
 
   const handleSubmit = (data: NumerologyFormData) => {
     if (data.type === "destiny") {
+      trackTelemetryEvent({
+        event: "calc_complete",
+        route: pathname,
+        tool: "nume-destin",
+      });
       // Update URL - derived values will automatically reflect the new params
       const params = new URLSearchParams(searchParams);
       params.set("name", data.name);

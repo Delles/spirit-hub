@@ -7,6 +7,7 @@ import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { Calendar, Hash, Moon, ArrowLeft, AlertTriangle } from "lucide-react";
 import { createBiorhythmReport, type BiorhythmReport } from "@/lib/biorhythm-report";
 import { getBucharestCalendarDate } from "@/lib/bucharest-calendar";
+import { trackTelemetryEvent } from "@/lib/telemetry";
 import { BiorhythmForm } from "@/components/bioritm/biorhythm-form";
 import { BiorhythmCard } from "@/components/bioritm/biorhythm-card";
 import { BiorhythmWeekPreview } from "@/components/bioritm/biorhythm-week-preview";
@@ -85,6 +86,11 @@ export default function BioritmClient() {
   const isLoading = shouldQueryBiorhythm && biorhythm === undefined;
 
   const handleSubmit = (birth: string, target: string) => {
+    trackTelemetryEvent({
+      event: "calc_complete",
+      route: pathname,
+      tool: "bioritm",
+    });
     // Update URL - derived values will automatically reflect the new params
     const params = new URLSearchParams(searchParams.toString());
     params.set("date", birth);

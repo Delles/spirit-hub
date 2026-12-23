@@ -14,6 +14,7 @@ const DEFAULT_CF_ZONE_ID = "b13d899fa0d5a42855fcdfee97998d6c";
 const DEFAULT_CF_ACCOUNT_ID = "88039e5230f74b9c7bb2dafa7b091a48";
 const DEFAULT_CF_SITE_TAG = "e6bf2f31ee304ca794bb38487b86b46d";
 const CF_GRAPHQL_URL = "https://api.cloudflare.com/client/v4/graphql";
+const FUNNEL_DATASET = "spirithub_events";
 
 const FETCH_TIMEOUT_MS = 10_000;
 
@@ -124,12 +125,32 @@ export type CloudflareReport =
       };
     };
 
+export interface FunnelEventRow {
+  event: string;
+  tool: string;
+  count: number;
+  returningCount: number;
+}
+
+export type FunnelReport =
+  | { status: "not_configured"; hint: string }
+  | { status: "no_data"; days: number; dataset: string }
+  | { status: "error"; error: string }
+  | {
+      status: "ok";
+      days: number;
+      dataset: string;
+      totalEvents: number;
+      rows: FunnelEventRow[];
+    };
+
 export interface StatusReport {
   generatedAt: string;
   days: number;
   production: ProductionReport;
   searchConsole: SearchConsoleReport;
   cloudflare: CloudflareReport;
+  funnel: FunnelReport;
 }
 
 export function parseEnvContent(content: string): Record<string, string> {
@@ -901,12 +922,158 @@ async function checkCloudflare(days: number): Promise<CloudflareReport> {
   }
 }
 
+const MISSING_DATASET_PATTERN =
+  /does not exist|unknown table|table .* not found|no such table|not found/i;
+
+function toFiniteCount(value: unknown): number {
+  if (typeof value === "number" && Number.isFinite(value)) {
+    return Math.max(0, Math.round(value));
+  }
+  if (typeof value === "string" && value.trim().length > 0) {
+    const parsed = Number(value);
+    if (Number.isFinite(parsed)) {
+      return Math.max(0, Math.round(parsed));
+    }
+  }
+  return 0;
+}
+
+export function parseFunnelSqlResponse(
+  raw: unknown,
+  days: number,
+  dataset: string
+): FunnelReport {
+  if (!isRecord(raw)) {
+    return {
+      status: "error",
+      error: "Invalid Cloudflare Analytics Engine SQL response",
+    };
+  }
+
+  if (Array.isArray(raw.errors) && raw.errors.length > 0) {
+    const firstErr = raw.errors[0];
+    const message =
+      isRecord(firstErr) && typeof firstErr.message === "string"
+        ? firstErr.message
+        : "Unknown Cloudflare Analytics Engine SQL error";
+    if (MISSING_DATASET_PATTERN.test(message)) {
+      return { status: "no_data", days, dataset };
+    }
+    return { status: "error", error: message };
+  }
+
+  if (!Array.isArray(raw.data)) {
+    return {
+      status: "error",
+      error: "Missing data array in Cloudflare Analytics Engine SQL response",
+    };
+  }
+
+  const rows: FunnelEventRow[] = raw.data.flatMap((entry) => {
+    if (!isRecord(entry)) return [];
+    const event =
+      typeof entry.event === "string"
+        ? entry.event
+        : typeof entry.blob1 === "string"
+          ? entry.blob1
+          : "";
+    const tool =
+      typeof entry.tool === "string"
+        ? entry.tool
+        : typeof entry.blob3 === "string"
+          ? entry.blob3
+          : "";
+    if (!event) return [];
+    return [
+      {
+        event,
+        tool,
+        count: toFiniteCount(entry.count),
+        returningCount: toFiniteCount(
+          entry.returning_count ?? entry.returningCount
+        ),
+      },
+    ];
+  });
+
+  if (rows.length === 0) {
+    return { status: "no_data", days, dataset };
+  }
+
+  const totalEvents = rows.reduce((sum, row) => sum + row.count, 0);
+  return {
+    status: "ok",
+    days,
+    dataset,
+    totalEvents,
+    rows,
+  };
+}
+
+async function checkFunnel(days: number): Promise<FunnelReport> {
+  const token = process.env.CLOUDFLARE_API_TOKEN;
+  if (!token) {
+    return {
+      status: "not_configured",
+      hint: "Set CLOUDFLARE_API_TOKEN in .env.local",
+    };
+  }
+
+  const accountTag = process.env.CLOUDFLARE_ACCOUNT_ID ?? DEFAULT_CF_ACCOUNT_ID;
+  const sql = [
+    "SELECT",
+    "  blob1 AS event,",
+    "  blob3 AS tool,",
+    "  SUM(_sample_interval) AS count,",
+    "  SUM(double1 * _sample_interval) AS returning_count",
+    `FROM ${FUNNEL_DATASET}`,
+    `WHERE timestamp >= NOW() - INTERVAL '${days}' DAY`,
+    "GROUP BY blob1, blob3",
+    "ORDER BY count DESC",
+    "FORMAT JSON",
+  ].join("\n");
+
+  try {
+    const response = await fetch(
+      `https://api.cloudflare.com/client/v4/accounts/${accountTag}/analytics_engine/sql`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: sql,
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      }
+    );
+
+    const bodyText = await response.text();
+    if (!response.ok) {
+      if (response.status === 404 || MISSING_DATASET_PATTERN.test(bodyText)) {
+        return { status: "no_data", days, dataset: FUNNEL_DATASET };
+      }
+      return {
+        status: "error",
+        error: `Cloudflare Analytics Engine SQL failed (HTTP ${response.status})`,
+      };
+    }
+
+    const parsed: unknown = JSON.parse(bodyText);
+    return parseFunnelSqlResponse(parsed, days, FUNNEL_DATASET);
+  } catch (error) {
+    return {
+      status: "error",
+      error: toErrorMessage(error),
+    };
+  }
+}
+
 export async function runStatusCheck(days = 7): Promise<StatusReport> {
   loadEnvLocal();
-  const [production, searchConsole, cloudflare] = await Promise.all([
+  const [production, searchConsole, cloudflare, funnel] = await Promise.all([
     checkProduction(),
     checkSearchConsole(),
     checkCloudflare(days),
+    checkFunnel(days),
   ]);
 
   return {
@@ -915,6 +1082,7 @@ export async function runStatusCheck(days = 7): Promise<StatusReport> {
     production,
     searchConsole,
     cloudflare,
+    funnel,
   };
 }
 
@@ -980,6 +1148,27 @@ export function formatHumanReport(report: StatusReport): string {
     );
     for (const item of webAnalytics.topPaths) {
       lines.push(`  path: ${item.path} (count=${item.count}, visits=${item.visits})`);
+    }
+  }
+  lines.push("");
+
+  lines.push(`4. Funnel: ${report.funnel.status}`);
+  if (report.funnel.status === "not_configured") {
+    lines.push(`  hint: ${report.funnel.hint}`);
+  } else if (report.funnel.status === "no_data") {
+    lines.push(
+      `  dataset=${report.funnel.dataset} window=${report.funnel.days}d (no events recorded yet)`
+    );
+  } else if (report.funnel.status === "error") {
+    lines.push(`  error: ${report.funnel.error}`);
+  } else {
+    lines.push(
+      `  dataset=${report.funnel.dataset} total=${report.funnel.totalEvents} (window=${report.funnel.days}d)`
+    );
+    for (const row of report.funnel.rows) {
+      lines.push(
+        `  event: ${row.event} tool=${row.tool} count=${row.count} returning=${row.returningCount}`
+      );
     }
   }
 
