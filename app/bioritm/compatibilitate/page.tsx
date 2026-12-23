@@ -5,7 +5,7 @@ import { Activity, ArrowLeft, BookOpen, Calculator, Heart } from "lucide-react";
 import BiorhythmCompatibilityClient from "./client";
 import { BreadcrumbSchema } from "@/components/shared/breadcrumb-schema";
 import { FAQSection } from "@/components/shared/faq-section";
-import { JsonLd } from "@/components/shared/json-ld";
+import { JsonLd, generateWebApplicationJsonLd } from "@/components/shared/json-ld";
 import { LoadingSpinner } from "@/components/shared/loading-spinner";
 import { Card } from "@/components/ui/card";
 import { generateFAQJsonLd, type FAQItem } from "@/lib/faq-schema";
@@ -84,6 +84,14 @@ export default function BiorhythmCompatibilityPage() {
         ]}
       />
       <JsonLd data={generateFAQJsonLd(faqs)} />
+      <JsonLd
+        data={generateWebApplicationJsonLd({
+          name: "Calculator Compatibilitate Bioritm",
+          description:
+            "Calculează compatibilitatea bioritmului între două date de naștere. Vezi procentul de sincronizare fizică, emoțională și intelectuală instant, gratuit și fără cont.",
+          url: "https://www.spirithub.ro/bioritm/compatibilitate",
+        })}
+      />
 
       <div className="flex flex-col min-h-screen">
         <Suspense fallback={<LoadingSpinner text="Se încarcă..." />}>

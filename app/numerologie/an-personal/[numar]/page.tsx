@@ -14,7 +14,7 @@ import {
 import { AdSlot } from "@/components/monetization/ad-slot";
 import { BreadcrumbSchema } from "@/components/shared/breadcrumb-schema";
 import { FAQSection } from "@/components/shared/faq-section";
-import { JsonLd } from "@/components/shared/json-ld";
+import { JsonLd, type ArticleJsonLd } from "@/components/shared/json-ld";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { adSlots } from "@/config/monetization";
@@ -116,11 +116,12 @@ export default async function PersonalYearDetailPage({
   const adjacent = getAdjacentPersonalYearNumbers(parsed);
   const url = `https://www.spirithub.ro/numerologie/an-personal/${parsed}`;
 
-  const articleJsonLd = {
+  const articleJsonLd: ArticleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: ref.seoTitle,
     description: ref.seoDescription,
+    image: "https://www.spirithub.ro/og-image.jpg",
     datePublished: UPDATED_AT,
     dateModified: UPDATED_AT,
     inLanguage: "ro-RO",

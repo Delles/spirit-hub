@@ -67,6 +67,7 @@ export function EnergiaZileiClient() {
         <EnergiaZileiCard
           energia={energia}
           moonGuide={data.moonGuide}
+          date={data.date}
         />
 
         {/* CTA to Personal Biorhythm */}

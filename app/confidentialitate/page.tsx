@@ -8,6 +8,29 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.spirithub.ro/confidentialitate",
   },
+  openGraph: {
+    title: "Politica de Confidențialitate | SpiritHub.ro",
+    description:
+      "Politica de confidențialitate SpiritHub.ro: ce date sunt folosite, analytics, publicitate și drepturile vizitatorilor.",
+    url: "https://www.spirithub.ro/confidentialitate",
+    type: "website",
+    locale: "ro_RO",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Politica de Confidențialitate - SpiritHub.ro",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Politica de Confidențialitate | SpiritHub.ro",
+    description:
+      "Politica de confidențialitate SpiritHub.ro: ce date sunt folosite, analytics, publicitate și drepturile vizitatorilor.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function ConfidentialitatePage() {

@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { ArrowLeft, BookOpen } from "lucide-react";
 import NumeDestinClient from "./client";
 import { LoadingSpinner } from "@/components/shared/loading-spinner";
-import { JsonLd } from "@/components/shared/json-ld";
+import { JsonLd, generateWebApplicationJsonLd } from "@/components/shared/json-ld";
 import { FAQSection } from "@/components/shared/faq-section";
 import { generateFAQJsonLd } from "@/lib/faq-schema";
 import { BreadcrumbSchema } from "@/components/shared/breadcrumb-schema";
@@ -64,6 +64,14 @@ export default function NumeDestinPage() {
         { name: "Numărul Destinului" }
       ]} />
       <JsonLd data={generateFAQJsonLd(faqs)} />
+      <JsonLd
+        data={generateWebApplicationJsonLd({
+          name: "Calculator Numărul Destinului",
+          description:
+            "Calculează-ți numărul destinului din numele complet și descoperă-ți misiunea în viață prin numerologie.",
+          url: "https://www.spirithub.ro/numerologie/nume-destin",
+        })}
+      />
 
       <div className="flex flex-col min-h-screen">
         <Suspense fallback={<LoadingSpinner text="Se încarcă..." />}>

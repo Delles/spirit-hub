@@ -5,7 +5,7 @@ import { Activity, ArrowLeft, ArrowRight, BookOpen, Calculator } from "lucide-re
 import PersonalYearClient from "./client";
 import { BreadcrumbSchema } from "@/components/shared/breadcrumb-schema";
 import { FAQSection } from "@/components/shared/faq-section";
-import { JsonLd } from "@/components/shared/json-ld";
+import { JsonLd, generateWebApplicationJsonLd } from "@/components/shared/json-ld";
 import { LoadingSpinner } from "@/components/shared/loading-spinner";
 import { Card } from "@/components/ui/card";
 import {
@@ -89,6 +89,14 @@ export default function PersonalYearPage() {
         ]}
       />
       <JsonLd data={generateFAQJsonLd(faqs)} />
+      <JsonLd
+        data={generateWebApplicationJsonLd({
+          name: "Calculator An Personal 2027",
+          description:
+            "Calculează gratuit Anul tău Personal pentru 2026, 2027 sau orice alt an din data nașterii. Vezi formula pas cu pas, ciclul de 9 ani și interpretarea completă în română.",
+          url: "https://www.spirithub.ro/numerologie/an-personal",
+        })}
+      />
 
       <div className="flex min-h-screen flex-col">
         <Suspense fallback={<LoadingSpinner text="Se încarcă..." />}>

@@ -114,6 +114,24 @@ export function addCalendarDays(date: CalendarDate, days: number): CalendarDate 
   return dateToCalendarDate(result);
 }
 
+export function isWithinCalendarDayWindow(
+  target: CalendarDate,
+  reference: CalendarDate,
+  maxOffsetDays: number
+): boolean {
+  if (!Number.isInteger(maxOffsetDays) || maxOffsetDays < 0) {
+    throw new CalendarDateError("Calendar day window must be a non-negative integer");
+  }
+
+  parseCalendarDate(target);
+  parseCalendarDate(reference);
+
+  return (
+    target >= addCalendarDays(reference, -maxOffsetDays) &&
+    target <= addCalendarDays(reference, maxOffsetDays)
+  );
+}
+
 export function formatRomanianCalendarDate(date: CalendarDate): string {
   const parsed = parseCalendarDate(date);
   return `${parsed.getDate()} ${ROMANIAN_MONTHS[parsed.getMonth()]} ${parsed.getFullYear()}`;

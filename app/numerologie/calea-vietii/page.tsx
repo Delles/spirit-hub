@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { ArrowRight, BookOpen } from "lucide-react";
 import CaleaVietiiClient from "./client";
 import { LoadingSpinner } from "@/components/shared/loading-spinner";
-import { JsonLd } from "@/components/shared/json-ld";
+import { JsonLd, generateWebApplicationJsonLd } from "@/components/shared/json-ld";
 import { FAQSection } from "@/components/shared/faq-section";
 import { generateFAQJsonLd } from "@/lib/faq-schema";
 import { BreadcrumbSchema } from "@/components/shared/breadcrumb-schema";
@@ -90,6 +90,14 @@ export default async function CaleaVietiiPage({ searchParams }: PageProps) {
         { name: "Calea Vieții" }
       ]} />
       <JsonLd data={generateFAQJsonLd(faqs)} />
+      <JsonLd
+        data={generateWebApplicationJsonLd({
+          name: "Calculator Calea Vieții",
+          description:
+            "Calculează numărul Căii Vieții și descoperă scopul și direcția ta în viață. Interpretări detaliate pentru toate numerele de la 1 la 9, 11, 22 și 33.",
+          url: "https://www.spirithub.ro/numerologie/calea-vietii",
+        })}
+      />
 
       <div className="flex flex-col min-h-screen">
         <Suspense fallback={<LoadingSpinner text="Se încarcă..." />}>

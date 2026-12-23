@@ -109,6 +109,12 @@ export const guides: Guide[] = [
         href: "/numerologie/an-personal",
       },
       {
+        title: "Ce este anul personal în numerologie?",
+        description:
+          "Află formula Anului Personal, exemplele pentru 2027 și diferența față de Calea Vieții.",
+        href: "/ghiduri/ce-este-anul-personal-in-numerologie",
+      },
+      {
         title: "Compatibilitate numerologică",
         description:
           "Vezi cum se combină două căi ale vieții cu numerele destinului într-un scor explicat.",
@@ -561,7 +567,7 @@ export const guides: Guide[] = [
     description:
       "Cum combină SpiritHub tema planetară a zilei, numărul zilnic și bioritmul personal într-un ritual scurt, lucid și practic pentru dimineață și seară.",
     updatedAt: "2026-12-07",
-    category: "Numerologie",
+    category: "Bioritm",
     readMinutes: 8,
     icon: CalendarDays,
     intro:
@@ -630,6 +636,12 @@ export const guides: Guide[] = [
         title: "Compatibilitate bioritm",
         description: "Compară ritmurile a două persoane pentru a coordona mai ușor activitățile.",
         href: "/bioritm/compatibilitate",
+      },
+      {
+        title: "Ce este anul personal în numerologie?",
+        description:
+          "Vezi cum se leagă tema zilnică de ciclul anual de 9 ani și de Anul Universal 2027.",
+        href: "/ghiduri/ce-este-anul-personal-in-numerologie",
       },
     ],
     faqs: [
@@ -740,6 +752,12 @@ export const guides: Guide[] = [
         description:
           "Înțelege diferența dintre indicatorul permanent al nașterii și ciclul anual.",
         href: "/ghiduri/ce-este-calea-vietii-in-numerologie",
+      },
+      {
+        title: "Energia zilei: cum să o folosești?",
+        description:
+          "Combină perspectiva anului personal cu tema simbolică zilnică și bioritmul tău.",
+        href: "/ghiduri/energia-zilei-cum-sa-o-folosesti",
       },
     ],
     faqs: [

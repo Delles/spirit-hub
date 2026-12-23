@@ -8,6 +8,29 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.spirithub.ro/termeni",
   },
+  openGraph: {
+    title: "Termeni și Condiții | SpiritHub.ro",
+    description:
+      "Termenii de utilizare pentru SpiritHub.ro, platformă de numerologie, bioritm și conținut spiritual pentru divertisment.",
+    url: "https://www.spirithub.ro/termeni",
+    type: "website",
+    locale: "ro_RO",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Termeni și Condiții - SpiritHub.ro",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Termeni și Condiții | SpiritHub.ro",
+    description:
+      "Termenii de utilizare pentru SpiritHub.ro, platformă de numerologie, bioritm și conținut spiritual pentru divertisment.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function TermeniPage() {

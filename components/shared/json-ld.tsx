@@ -32,12 +32,43 @@ export interface ArticleJsonLd {
   "@type": "Article" | "BlogPosting";
   headline: string;
   description?: string;
+  image?: string | string[];
+  inLanguage?: string;
+  mainEntityOfPage?: string;
   author?: {
     "@type": "Person" | "Organization";
     name: string;
+    url?: string;
+  };
+  publisher?: {
+    "@type": "Organization";
+    name: string;
+    url?: string;
   };
   datePublished?: string;
   dateModified?: string;
+}
+
+export interface WebApplicationJsonLd {
+  "@context": "https://schema.org";
+  "@type": "WebApplication";
+  name: string;
+  description: string;
+  url: string;
+  applicationCategory: "UtilitiesApplication";
+  operatingSystem: "All";
+  inLanguage: "ro";
+  isAccessibleForFree: true;
+  offers: {
+    "@type": "Offer";
+    price: "0";
+    priceCurrency: "RON";
+  };
+  provider: {
+    "@type": "Organization";
+    name: string;
+    url: string;
+  };
 }
 
 export interface FAQJsonLd {
@@ -64,8 +95,42 @@ export interface BreadcrumbJsonLd {
   }>;
 }
 
-// Union type for all supported JSON-LD schemas
-export type JsonLdData = WebSiteJsonLd | OrganizationJsonLd | ArticleJsonLd | FAQJsonLd | BreadcrumbJsonLd | Record<string, unknown>;
+export type JsonLdData =
+  | WebSiteJsonLd
+  | OrganizationJsonLd
+  | ArticleJsonLd
+  | WebApplicationJsonLd
+  | FAQJsonLd
+  | BreadcrumbJsonLd
+  | Record<string, unknown>;
+
+export function generateWebApplicationJsonLd(input: {
+  name: string;
+  description: string;
+  url: string;
+}): WebApplicationJsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: input.name,
+    description: input.description,
+    url: input.url,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "All",
+    inLanguage: "ro",
+    isAccessibleForFree: true,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "RON",
+    },
+    provider: {
+      "@type": "Organization",
+      name: "SpiritHub.ro",
+      url: "https://www.spirithub.ro",
+    },
+  };
+}
 
 /**
  * Helper to generate BreadcrumbList JSON-LD from an array of breadcrumb items

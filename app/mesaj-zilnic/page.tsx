@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { getDailyContent } from "@/lib/daily-content";
-import { formatRomanianLongCalendarDate } from "@/lib/bucharest-calendar";
 import { MainLayout } from "@/components/layout/main-layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { OracleCard } from "@/components/oracle/oracle-card";
 import { BreadcrumbSchema } from "@/components/shared/breadcrumb-schema";
+import { MesajZilnicClient } from "./client";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export const metadata: Metadata = {
   title: "Mesaj Spiritual Zilnic - Reflecție și Claritate | SpiritHub.ro",
@@ -76,10 +74,6 @@ const RELATED_DAILY_LINKS = [
 ] as const;
 
 export default function OraclePage() {
-  const content = getDailyContent();
-  const oracle = content.dailyOracle;
-  const formattedDate = formatRomanianLongCalendarDate(content.date);
-
   return (
     <>
       <BreadcrumbSchema
@@ -103,14 +97,10 @@ export default function OraclePage() {
               </Link>
             </div>
 
-            <div className="space-y-4 text-center">
-              <h1 className="text-3xl font-bold text-white">Mesajul Universului</h1>
-              <p className="text-lg text-[#E0E0E0] leading-relaxed">
-                Reflecție simbolică pentru ziua de {formattedDate}.
-              </p>
+            <div className="space-y-4">
+              <h1 className="text-3xl font-bold text-white text-center">Mesajul Universului</h1>
+              <MesajZilnicClient />
             </div>
-
-            <OracleCard oracle={oracle} />
 
             <div className="text-center py-2">
               <p className="text-sm text-[#E0E0E0]/70">

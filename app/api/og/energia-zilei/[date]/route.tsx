@@ -12,6 +12,7 @@ import { createOGImageResponse } from "@/components/og/og-image-frame";
 import { getOGFormatContext } from "@/lib/og-composition";
 import {
     getBucharestCalendarDate,
+    isWithinCalendarDayWindow,
     parseCalendarDate,
     type CalendarDate,
 } from "@/lib/bucharest-calendar";
@@ -25,17 +26,25 @@ export async function GET(
     const { date: dateStr } = await params;
 
     const { format, isVertical } = getOGFormatContext(request);
+    const today = getBucharestCalendarDate();
 
     let targetCalendarDate: CalendarDate;
     try {
         if (dateStr === "today" || dateStr === "azi") {
-            targetCalendarDate = getBucharestCalendarDate();
+            targetCalendarDate = today;
         } else {
             parseCalendarDate(dateStr);
             targetCalendarDate = dateStr;
         }
     } catch {
         return new Response("Invalid date format. Use YYYY-MM-DD or 'today'", { status: 400 });
+    }
+
+    if (!isWithinCalendarDayWindow(targetCalendarDate, today, 7)) {
+        return new Response("Date out of allowed range (today ± 7 days)", {
+            status: 400,
+            headers: { "Cache-Control": "no-store" },
+        });
     }
 
     return createOGImageResponse({

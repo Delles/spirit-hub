@@ -12,6 +12,29 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.spirithub.ro/ghiduri",
   },
+  openGraph: {
+    title: "Ghiduri Numerologie și Bioritm | SpiritHub.ro",
+    description:
+      "Ghiduri în limba română despre numerologie, calea vieții, numărul destinului, compatibilitate, bioritm și energia zilei.",
+    url: "https://www.spirithub.ro/ghiduri",
+    type: "website",
+    locale: "ro_RO",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Ghiduri Numerologie și Bioritm - SpiritHub.ro",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ghiduri Numerologie și Bioritm | SpiritHub.ro",
+    description:
+      "Ghiduri în limba română despre numerologie, calea vieții, numărul destinului, compatibilitate, bioritm și energia zilei.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function GuidesPage() {

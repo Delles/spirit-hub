@@ -10,6 +10,7 @@ import CriticalDaysView from "./view";
 import { LoadingSpinner } from "@/components/shared/loading-spinner";
 import { Card } from "@/components/ui/card";
 import { BreadcrumbSchema } from "@/components/shared/breadcrumb-schema";
+import { JsonLd, generateWebApplicationJsonLd } from "@/components/shared/json-ld";
 
 export const dynamic = "force-dynamic";
 
@@ -79,6 +80,14 @@ export default async function CriticeDaysPage({ searchParams }: PageProps) {
         { name: "Bioritm", url: "https://www.spirithub.ro/bioritm" },
         { name: "Zile Critice" }
       ]} />
+      <JsonLd
+        data={generateWebApplicationJsonLd({
+          name: "Calculator Zile Critice Bioritm",
+          description:
+            "Află zilele critice din bioritmul tău când ciclurile fizice, emoționale și intelectuale trec prin zero. Planifică-ți activitățile și evită riscurile în perioadele instabile.",
+          url: "https://www.spirithub.ro/bioritm/critice",
+        })}
+      />
       <Suspense fallback={<LoadingSpinner text="Se încarcă..." />}>
         <CriticalDaysView
           criticalDays={criticalDays}

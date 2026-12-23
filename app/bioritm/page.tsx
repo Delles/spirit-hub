@@ -5,7 +5,7 @@ import BioritmClient from "./client";
 import { Suspense } from "react";
 import { LoadingSpinner } from "@/components/shared/loading-spinner";
 import { Card } from "@/components/ui/card";
-import { JsonLd } from "@/components/shared/json-ld";
+import { JsonLd, generateWebApplicationJsonLd } from "@/components/shared/json-ld";
 import { FAQSection } from "@/components/shared/faq-section";
 import { generateFAQJsonLd } from "@/lib/faq-schema";
 import { BreadcrumbSchema } from "@/components/shared/breadcrumb-schema";
@@ -80,6 +80,14 @@ export default function BioritmPage() {
         { name: "Bioritm" }
       ]} />
       <JsonLd data={generateFAQJsonLd(faqs)} />
+      <JsonLd
+        data={generateWebApplicationJsonLd({
+          name: "Calculator Bioritm Personal",
+          description:
+            "Introdu data nașterii și vezi graficul ciclurilor fizic, emoțional și intelectual pentru azi și următoarele 7 zile. Gratuit, fără cont.",
+          url: "https://www.spirithub.ro/bioritm",
+        })}
+      />
 
       <div className="flex flex-col min-h-screen">
         <Suspense fallback={<LoadingSpinner text="Se încarcă..." />}>

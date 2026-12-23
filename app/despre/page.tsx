@@ -14,6 +14,29 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.spirithub.ro/despre",
   },
+  openGraph: {
+    title: "Despre SpiritHub.ro",
+    description:
+      "Ce calculează SpiritHub.ro: instrumente gratuite de numerologie, bioritm și texte simbolice zilnice în limba română.",
+    url: "https://www.spirithub.ro/despre",
+    type: "website",
+    locale: "ro_RO",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Despre SpiritHub.ro",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Despre SpiritHub.ro",
+    description:
+      "Ce calculează SpiritHub.ro: instrumente gratuite de numerologie, bioritm și texte simbolice zilnice în limba română.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 const PLATFORM_LINKS = [

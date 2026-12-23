@@ -4,17 +4,20 @@ import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import type { EnergiaZileiData } from "@/lib/energia-zilei";
 import type { MoonGuideData } from "@/lib/moon-guide";
+import type { CalendarDate } from "@/lib/bucharest-calendar";
 import { Check, X, Quote, Moon, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Markdown } from "@/components/shared/markdown";
+import { ShareButton } from "@/components/shared/share-button";
 
 interface EnergiaZileiCardProps {
   energia: EnergiaZileiData;
   moonGuide?: MoonGuideData;
+  date?: CalendarDate;
   className?: string;
 }
 
-export function EnergiaZileiCard({ energia, moonGuide, className }: EnergiaZileiCardProps) {
+export function EnergiaZileiCard({ energia, moonGuide, date, className }: EnergiaZileiCardProps) {
   return (
     <div className={cn("w-full space-y-6", className)} role="article" aria-label="Energia Zilei">
       {/* Main Container with Glassmorphism */}
@@ -106,6 +109,20 @@ export function EnergiaZileiCard({ energia, moonGuide, className }: EnergiaZilei
               </p>
               <p className="text-xs uppercase tracking-widest text-white/40">Mantra Zilei</p>
             </div>
+          </div>
+
+          <div className="pt-4 border-t border-white/5 flex justify-center">
+            <ShareButton
+              contentType="energia-zilei"
+              contentId={date ?? "today"}
+              url={
+                typeof window !== "undefined"
+                  ? window.location.href
+                  : "https://www.spirithub.ro/bioritm/energia-zilei"
+              }
+              title={`Energia Zilei - ${energia.hero.title}`}
+              text={`"${energia.mantra}" - ${energia.hero.title} pe SpiritHub.ro`}
+            />
           </div>
         </div>
       </Card>

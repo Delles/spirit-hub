@@ -7,7 +7,7 @@ import CompatibilitateClient from "./client";
 import { LoadingSpinner } from "@/components/shared/loading-spinner";
 import { Card } from "@/components/ui/card";
 import { parseISO, isValid } from "date-fns";
-import { JsonLd } from "@/components/shared/json-ld";
+import { JsonLd, generateWebApplicationJsonLd } from "@/components/shared/json-ld";
 import { FAQSection } from "@/components/shared/faq-section";
 import { generateFAQJsonLd } from "@/lib/faq-schema";
 import { BreadcrumbSchema } from "@/components/shared/breadcrumb-schema";
@@ -105,6 +105,14 @@ export default async function CompatibilitatePage({ searchParams }: PageProps) {
         { name: "Compatibilitate" }
       ]} />
       <JsonLd data={generateFAQJsonLd(faqs)} />
+      <JsonLd
+        data={generateWebApplicationJsonLd({
+          name: "Calculator Compatibilitate Numerologică",
+          description:
+            "Calculează compatibilitatea numerologică pentru două persoane folosind numele complete și datele de naștere. Primești scor și interpretare rapidă online.",
+          url: "https://www.spirithub.ro/numerologie/compatibilitate",
+        })}
+      />
 
       <div className="flex flex-col min-h-screen">
         <Suspense fallback={<LoadingSpinner text="Se încarcă..." />}>

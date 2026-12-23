@@ -5,7 +5,7 @@ import { ArrowLeft, Clock } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { AdSlot } from "@/components/monetization/ad-slot";
 import { FAQSection } from "@/components/shared/faq-section";
-import { JsonLd } from "@/components/shared/json-ld";
+import { JsonLd, type ArticleJsonLd } from "@/components/shared/json-ld";
 import { BreadcrumbSchema } from "@/components/shared/breadcrumb-schema";
 import { adSlots } from "@/config/monetization";
 import { generateFAQJsonLd } from "@/lib/faq-schema";
@@ -70,11 +70,12 @@ export default async function GuidePage({ params }: GuidePageProps) {
   }
 
   const url = `https://www.spirithub.ro/ghiduri/${guide.slug}`;
-  const articleJsonLd = {
+  const articleJsonLd: ArticleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: guide.title,
     description: guide.description,
+    image: "https://www.spirithub.ro/og-image.jpg",
     datePublished: guide.updatedAt,
     dateModified: guide.updatedAt,
     inLanguage: "ro-RO",
