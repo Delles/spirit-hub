@@ -10,3 +10,4 @@ tests
 .codex
 *.tsbuildinfo
 .env*
+.secrets/

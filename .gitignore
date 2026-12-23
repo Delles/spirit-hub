@@ -43,3 +43,6 @@ next-env.d.ts
 # agent config
 .agent/
 .codex/
+
+# local credentials
+.secrets/
